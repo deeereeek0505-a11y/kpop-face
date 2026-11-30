@@ -1,0 +1,5 @@
+# 开发/临时文件，不部署
+_shot_*.png
+_dom.html
+_console.log
+debug.js

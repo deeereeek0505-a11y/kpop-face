@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#FFF1F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="认脸">
+<meta name="description" content="Kpop 女团成员认脸练习与排位赛">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Kpop 认脸 ♡</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 背景贴纸 -->
+<div class="bg-deco" aria-hidden="true">
+  <svg class="stk s1" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.6 4.5 6.2 4.5c2.1 0 3.6 1.1 4.4 2.6.2.3.9.3 1.1 0 .8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 7.3C19.5 16.4 12 21 12 21z"/></svg>
+  <svg class="stk s2" viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.2 6 20.4l1.3-6.7-5-4.7 6.8-.8z"/></svg>
+  <svg class="stk s3" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg>
+  <svg class="stk s5" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.6 4.5 6.2 4.5c2.1 0 3.6 1.1 4.4 2.6.2.3.9.3 1.1 0 .8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 7.3C19.5 16.4 12 21 12 21z"/></svg>
+  <svg class="stk s6" viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.2 6 20.4l1.3-6.7-5-4.7 6.8-.8z"/></svg>
+</div>
+
+<div id="shell">
+  <header id="topbar"></header>
+  <main id="view"></main>
+  <nav id="tabbar"></nav>
+</div>
+<div id="modal-root"></div>
+
+<script src="data/members.js"></script>
+<script src="app.js"></script>
+<script>if (location.search.indexOf('debug') >= 0) document.write('<script src="debug.js"><\/script>');</script>
+</body>
+</html>
