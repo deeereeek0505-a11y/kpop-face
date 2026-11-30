@@ -280,16 +280,43 @@ body.in-quiz .opts { flex: none; margin-top: auto; }   /* 选项贴底，单手�
 .float-hearts span { position: absolute; font-size: 22px; animation: floatUp .9s ease-out forwards; }
 @keyframes floatUp { from { transform: translate(0,0) scale(.6); opacity: 1 } to { transform: translate(var(--dx), -140px) scale(1.3); opacity: 0 } }
 
-/* 练习范围选择 */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  border: 2px solid #fff; background: #fff; border-radius: 999px; padding: 8px 13px;
-  font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(74,59,82,.07);
-  display: inline-flex; align-items: center; gap: 6px; color: var(--ink);
+/* 练习范围选择：按代多选。每代一张卡片，勾选 = 粉边 + 左侧打勾贴纸；「开始练习」吸在导航栏上方，不用上拉 */
+.gen-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.gen-toggle {
+  border: 2px solid #fff; background: #fff; border-radius: 999px; padding: 6px 14px;
+  font-weight: 800; font-size: 13px; color: var(--pink-deep); cursor: pointer;
+  box-shadow: 0 4px 12px rgba(240,106,155,.15);
 }
-.chip small { color: var(--ink-2); font-weight: 600; }
-.chip:active { transform: scale(.96); }
-.chip.all { background: var(--pink); color: #fff; }
+.gen-list { display: flex; flex-direction: column; gap: 10px; }
+.gen-card {
+  position: relative; display: block; width: 100%; text-align: left;
+  background: #fff; border: 3px solid #fff; border-radius: var(--r-md);
+  padding: 12px 14px; box-shadow: 0 4px 12px rgba(74,59,82,.06);
+  cursor: pointer; transition: transform .12s ease, border-color .15s, background .15s, box-shadow .15s;
+}
+.gen-card:active { transform: scale(.98); }
+.gen-card .gen-check {
+  position: absolute; left: 14px; top: 13px; width: 26px; height: 26px; border-radius: 50%;
+  background: #F1DCE6; color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center;
+  transform: scale(.7); transition: transform .15s, background .15s;
+}
+.gen-card .gen-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 26px; margin-left: 38px; }
+.gen-card .gen-name { font-size: 18px; font-weight: 800; }
+.gen-card .gen-count { font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.gen-card .gen-groups { font-size: 12px; color: var(--ink-2); line-height: 1.5; margin-top: 4px; }
+.gen-card:not(.on) .gen-check { color: transparent; }   /* 未勾选 = 空心圆 */
+.gen-card.on {
+  border-color: var(--pink); background: linear-gradient(160deg, #fff, var(--pink-soft));
+  box-shadow: 0 8px 20px rgba(240,106,155,.2);
+}
+.gen-card.on .gen-check { background: var(--pink); transform: scale(1); }
+.gen-start {
+  position: sticky; bottom: calc(var(--tab-h) + var(--safe-b) + 8px); z-index: 5;
+  margin-top: 14px; padding: 10px; border-radius: 24px;
+  background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 2px solid #fff; box-shadow: 0 8px 24px rgba(240,106,155,.18);
+}
+.gen-start .btn:disabled { opacity: .55; filter: grayscale(.35); box-shadow: none; cursor: default; }
 
 /* 排位开始页 / 结果页 */
 .center { text-align: center; }
@@ -387,5 +414,5 @@ textarea:focus, input[type=text]:focus { border-color: var(--pink); }
 
 /* 电脑鼠标悬停微调 */
 @media (hover: hover) {
-  .opt:hover, .chip:hover, .btn:hover { filter: brightness(.98); }
+  .opt:hover, .gen-card:hover, .gen-toggle:hover, .btn:hover { filter: brightness(.98); }
 }

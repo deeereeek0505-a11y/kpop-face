@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30 20:15",
+ "generatedAt": "2026-11-30 20:38",
  "groups": [
   "2NE1",
   "4Minute",
@@ -55,10 +55,95 @@
   "WJSN",
   "Wonder Girls"
  ],
+ "gens": [
+  {
+   "gen": 1,
+   "groups": [
+    "S.E.S",
+    "Fin.K.L",
+    "Baby V.O.X",
+    "Chakra"
+   ]
+  },
+  {
+   "gen": 2,
+   "groups": [
+    "Wonder Girls",
+    "Girls' Generation",
+    "T-ARA",
+    "f(x)",
+    "KARA",
+    "2NE1",
+    "After School",
+    "4Minute",
+    "Brown Eyed Girls"
+   ]
+  },
+  {
+   "gen": 3,
+   "groups": [
+    "SISTAR",
+    "Girl's Day",
+    "AOA",
+    "miss A",
+    "Apink",
+    "EXID",
+    "BESTie"
+   ]
+  },
+  {
+   "gen": 4,
+   "groups": [
+    "TWICE",
+    "BLACKPINK",
+    "Red Velvet",
+    "MAMAMOO",
+    "GFRIEND",
+    "Oh My Girl",
+    "WJSN",
+    "MOMOLAND"
+   ]
+  },
+  {
+   "gen": 5,
+   "groups": [
+    "NewJeans",
+    "IVE",
+    "LE SSERAFIM",
+    "aespa",
+    "ITZY",
+    "NMIXX",
+    "i-dle",
+    "STAYC",
+    "Kep1er",
+    "fromis_9",
+    "LOONA",
+    "Weeekly",
+    "EVERGLOW"
+   ]
+  },
+  {
+   "gen": 6,
+   "groups": [
+    "tripleS",
+    "BABYMONSTER",
+    "ILLIT",
+    "KATSEYE",
+    "MEOVV",
+    "Hearts2Hearts",
+    "KiiiKiii",
+    "A2O LITE",
+    "KISS OF LIFE",
+    "izna",
+    "RESCENE"
+   ]
+  }
+ ],
  "members": [
   {
    "id": "me0834267",
    "group": "2NE1",
+   "gen": 2,
    "name": "孔敏智",
    "stage": "Minzy",
    "img": "thumbs/me0834267.webp",
@@ -68,6 +153,7 @@
   {
    "id": "m2e1683b7",
    "group": "2NE1",
+   "gen": 2,
    "name": "朴山多拉",
    "stage": "Dara",
    "img": "thumbs/m2e1683b7.webp",
@@ -77,6 +163,7 @@
   {
    "id": "m768f34b0",
    "group": "2NE1",
+   "gen": 2,
    "name": "朴春",
    "stage": "Bom",
    "img": "thumbs/m768f34b0.webp",
@@ -86,6 +173,7 @@
   {
    "id": "m9fa97c09",
    "group": "2NE1",
+   "gen": 2,
    "name": "李彩琳",
    "stage": "CL",
    "img": "thumbs/m9fa97c09.webp",
@@ -95,6 +183,7 @@
   {
    "id": "m48c7ec0b",
    "group": "4Minute",
+   "gen": 2,
    "name": "南智贤",
    "stage": "Jihyun",
    "img": "thumbs/m48c7ec0b.webp",
@@ -104,6 +193,7 @@
   {
    "id": "mc5a969f6",
    "group": "4Minute",
+   "gen": 2,
    "name": "权昭贤",
    "stage": "Sohyun",
    "img": "thumbs/mc5a969f6.webp",
@@ -113,6 +203,7 @@
   {
    "id": "m7316c0ce",
    "group": "4Minute",
+   "gen": 2,
    "name": "田祉润",
    "stage": "Jiyoon",
    "img": "thumbs/m7316c0ce.webp",
@@ -122,6 +213,7 @@
   {
    "id": "m7758c20a",
    "group": "4Minute",
+   "gen": 2,
    "name": "许嘉允",
    "stage": "Gayoon",
    "img": "thumbs/m7758c20a.webp",
@@ -131,6 +223,7 @@
   {
    "id": "md1a28a1b",
    "group": "4Minute",
+   "gen": 2,
    "name": "金泫雅",
    "stage": "Hyuna",
    "img": "thumbs/md1a28a1b.webp",
@@ -140,6 +233,7 @@
   {
    "id": "g01m01",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "OA",
    "stage": "OA",
    "img": "thumbs/g01m01.webp",
@@ -149,6 +243,7 @@
   {
    "id": "g01m02",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "Rada",
    "stage": "Rada",
    "img": "thumbs/g01m02.webp",
@@ -158,6 +253,7 @@
   {
    "id": "g01m03",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "山本姫绢",
    "stage": "Himeki",
    "img": "thumbs/g01m03.webp",
@@ -167,6 +263,7 @@
   {
    "id": "g01m04",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "李垠知",
    "stage": "Vora",
    "img": "thumbs/g01m04.webp",
@@ -176,6 +273,7 @@
   {
    "id": "g01m05",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "梁淅沥",
    "stage": "Xili",
    "img": "thumbs/g01m05.webp",
@@ -185,6 +283,7 @@
   {
    "id": "g01m06",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "沈我润",
    "stage": "Ayune",
    "img": "thumbs/g01m06.webp",
@@ -194,6 +293,7 @@
   {
    "id": "g01m07",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "盛艾敬",
    "stage": "Aijing",
    "img": "thumbs/g01m07.webp",
@@ -203,6 +303,7 @@
   {
    "id": "g01m08",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "郑始英",
    "stage": "Young",
    "img": "thumbs/g01m08.webp",
@@ -212,6 +313,7 @@
   {
    "id": "g01m09",
    "group": "A2O LITE",
+   "gen": 6,
    "name": "马西桐",
    "stage": "Merci",
    "img": "thumbs/g01m09.webp",
@@ -221,6 +323,7 @@
   {
    "id": "g02m01",
    "group": "aespa",
+   "gen": 5,
    "name": "内永枝利",
    "stage": "Giselle",
    "img": "thumbs/g02m01.webp",
@@ -230,6 +333,7 @@
   {
    "id": "g02m02",
    "group": "aespa",
+   "gen": 5,
    "name": "刘知珉",
    "stage": "Winter",
    "img": "thumbs/g02m02.webp",
@@ -239,6 +343,7 @@
   {
    "id": "g02m03",
    "group": "aespa",
+   "gen": 5,
    "name": "宁艺卓",
    "stage": "Ningning",
    "img": "thumbs/g02m03.webp",
@@ -248,6 +353,7 @@
   {
    "id": "g02m04",
    "group": "aespa",
+   "gen": 5,
    "name": "金旼炡",
    "stage": "Karina",
    "img": "thumbs/g02m04.webp",
@@ -257,6 +363,7 @@
   {
    "id": "m8a9a9715",
    "group": "After School",
+   "gen": 2,
    "name": "吴艺琳",
    "stage": "Raina",
    "img": "thumbs/m8a9a9715.webp",
@@ -266,6 +373,7 @@
   {
    "id": "mc672bf3a",
    "group": "After School",
+   "gen": 2,
    "name": "朴嘉熙",
    "stage": "Kahi",
    "img": "thumbs/mc672bf3a.webp",
@@ -275,6 +383,7 @@
   {
    "id": "me6ae1d6b",
    "group": "After School",
+   "gen": 2,
    "name": "朴秀英",
    "stage": "Lizzy",
    "img": "thumbs/me6ae1d6b.webp",
@@ -284,6 +393,7 @@
   {
    "id": "m1a6db29e",
    "group": "After School",
+   "gen": 2,
    "name": "李佳恩",
    "stage": "Kaeun",
    "img": "thumbs/m1a6db29e.webp",
@@ -293,6 +403,7 @@
   {
    "id": "mf929d232",
    "group": "After School",
+   "gen": 2,
    "name": "李珠妍",
    "stage": "Jooyeon",
    "img": "thumbs/mf929d232.webp",
@@ -302,6 +413,7 @@
   {
    "id": "m73ec0d50",
    "group": "After School",
+   "gen": 2,
    "name": "林珍娜",
    "stage": "Nana",
    "img": "thumbs/m73ec0d50.webp",
@@ -311,6 +423,7 @@
   {
    "id": "ma30c3379",
    "group": "After School",
+   "gen": 2,
    "name": "诺依英",
    "stage": "E-Young",
    "img": "thumbs/ma30c3379.webp",
@@ -320,6 +433,7 @@
   {
    "id": "m2035cb5f",
    "group": "After School",
+   "gen": 2,
    "name": "贝卡",
    "stage": "Bekah",
    "img": "thumbs/m2035cb5f.webp",
@@ -329,6 +443,7 @@
   {
    "id": "m4cb55bda",
    "group": "After School",
+   "gen": 2,
    "name": "金宥真",
    "stage": "Uee",
    "img": "thumbs/m4cb55bda.webp",
@@ -338,6 +453,7 @@
   {
    "id": "m77aa72ff",
    "group": "After School",
+   "gen": 2,
    "name": "金正雅",
    "stage": "Jungah",
    "img": "thumbs/m77aa72ff.webp",
@@ -347,6 +463,7 @@
   {
    "id": "m1735febf",
    "group": "AOA",
+   "gen": 3,
    "name": "徐有庆",
    "stage": "Youkyung",
    "img": "thumbs/m1735febf.webp",
@@ -356,6 +473,7 @@
   {
    "id": "md4fa7416",
    "group": "AOA",
+   "gen": 3,
    "name": "徐酉奈",
    "stage": "Yuna",
    "img": "thumbs/md4fa7416.webp",
@@ -365,6 +483,7 @@
   {
    "id": "md66b7bdc",
    "group": "AOA",
+   "gen": 3,
    "name": "朴草娥",
    "stage": "Choa",
    "img": "thumbs/md66b7bdc.webp",
@@ -374,6 +493,7 @@
   {
    "id": "ma2f70835",
    "group": "AOA",
+   "gen": 3,
    "name": "权珉阿",
    "stage": "Mina",
    "img": "thumbs/ma2f70835.webp",
@@ -383,6 +503,7 @@
   {
    "id": "m2670574f",
    "group": "AOA",
+   "gen": 3,
    "name": "林澯美",
    "stage": "Chanmi",
    "img": "thumbs/m2670574f.webp",
@@ -392,6 +513,7 @@
   {
    "id": "m51299840",
    "group": "AOA",
+   "gen": 3,
    "name": "申惠晶",
    "stage": "Hyejeong",
    "img": "thumbs/m51299840.webp",
@@ -401,6 +523,7 @@
   {
    "id": "m7d25ed61",
    "group": "AOA",
+   "gen": 3,
    "name": "申智珉",
    "stage": "Jimin",
    "img": "thumbs/m7d25ed61.webp",
@@ -410,6 +533,7 @@
   {
    "id": "m0547cb52",
    "group": "AOA",
+   "gen": 3,
    "name": "金雪炫",
    "stage": "Seolhyun",
    "img": "thumbs/m0547cb52.webp",
@@ -419,6 +543,7 @@
   {
    "id": "g03m01",
    "group": "Apink",
+   "gen": 3,
    "name": "吴夏荣",
    "stage": "Hayoung",
    "img": "thumbs/g03m01.webp",
@@ -428,6 +553,7 @@
   {
    "id": "g03m02",
    "group": "Apink",
+   "gen": 3,
    "name": "尹普美",
    "stage": "Bomi",
    "img": "thumbs/g03m02.webp",
@@ -437,6 +563,7 @@
   {
    "id": "g03m03",
    "group": "Apink",
+   "gen": 3,
    "name": "朴初珑",
    "stage": "Chorong",
    "img": "thumbs/g03m03.webp",
@@ -446,6 +573,7 @@
   {
    "id": "g03m04",
    "group": "Apink",
+   "gen": 3,
    "name": "郑恩地",
    "stage": "Eunji",
    "img": "thumbs/g03m04.webp",
@@ -455,6 +583,7 @@
   {
    "id": "g03m05",
    "group": "Apink",
+   "gen": 3,
    "name": "金南珠",
    "stage": "Namjoo",
    "img": "thumbs/g03m05.webp",
@@ -464,6 +593,7 @@
   {
    "id": "m7a811d05",
    "group": "Baby V.O.X",
+   "gen": 1,
    "name": "尹恩惠",
    "stage": "Eunhye",
    "img": "thumbs/m7a811d05.webp",
@@ -473,6 +603,7 @@
   {
    "id": "m3d46e7ee",
    "group": "Baby V.O.X",
+   "gen": 1,
    "name": "李姬珍",
    "stage": "Heejin",
    "img": "thumbs/m3d46e7ee.webp",
@@ -482,6 +613,7 @@
   {
    "id": "mcbced912",
    "group": "Baby V.O.X",
+   "gen": 1,
    "name": "沈恩珍",
    "stage": "Eunjin",
    "img": "thumbs/mcbced912.webp",
@@ -491,6 +623,7 @@
   {
    "id": "m7741771a",
    "group": "Baby V.O.X",
+   "gen": 1,
    "name": "简美妍",
    "stage": "Miyoun",
    "img": "thumbs/m7741771a.webp",
@@ -500,6 +633,7 @@
   {
    "id": "m821c128f",
    "group": "Baby V.O.X",
+   "gen": 1,
    "name": "金琦芝",
    "stage": "E-Z",
    "img": "thumbs/m821c128f.webp",
@@ -509,6 +643,7 @@
   {
    "id": "g04m01",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "Chiquita",
    "stage": "Chiquita",
    "img": "thumbs/g04m01.webp",
@@ -518,6 +653,7 @@
   {
    "id": "g04m02",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "Pharita",
    "stage": "Pharita",
    "img": "thumbs/g04m02.webp",
@@ -527,6 +663,7 @@
   {
    "id": "g04m03",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "李茶仁",
    "stage": "Rami",
    "img": "thumbs/g04m03.webp",
@@ -536,6 +673,7 @@
   {
    "id": "g04m04",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "榎并杏纱",
    "stage": "Asa",
    "img": "thumbs/g04m04.webp",
@@ -545,6 +683,7 @@
   {
    "id": "g04m05",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "河井瑠花",
    "stage": "Ruka",
    "img": "thumbs/g04m05.webp",
@@ -554,6 +693,7 @@
   {
    "id": "g04m06",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "申厦蓝",
    "stage": "Rora",
    "img": "thumbs/g04m06.webp",
@@ -563,6 +703,7 @@
   {
    "id": "g04m07",
    "group": "BABYMONSTER",
+   "gen": 6,
    "name": "郑雅贤",
    "stage": "Ahyeon",
    "img": "thumbs/g04m07.webp",
@@ -572,6 +713,7 @@
   {
    "id": "g05m01",
    "group": "BESTie",
+   "gen": 3,
    "name": "姜蕙妍",
    "stage": "Dami",
    "img": "thumbs/g05m01.webp",
@@ -581,6 +723,7 @@
   {
    "id": "g05m02",
    "group": "BESTie",
+   "gen": 3,
    "name": "宋多惠",
    "stage": "Dahye",
    "img": "thumbs/g05m02.webp",
@@ -590,6 +733,7 @@
   {
    "id": "g05m03",
    "group": "BESTie",
+   "gen": 3,
    "name": "罗海岭",
    "stage": "Haeryung",
    "img": "thumbs/g05m03.webp",
@@ -599,6 +743,7 @@
   {
    "id": "g05m04",
    "group": "BESTie",
+   "gen": 3,
    "name": "郑有智",
    "stage": "Uji",
    "img": "thumbs/g05m04.webp",
@@ -608,6 +753,7 @@
   {
    "id": "g06m01",
    "group": "BLACKPINK",
+   "gen": 4,
    "name": "Lisa",
    "stage": "Lisa",
    "img": "thumbs/g06m01.webp",
@@ -617,6 +763,7 @@
   {
    "id": "g06m02",
    "group": "BLACKPINK",
+   "gen": 4,
    "name": "朴彩英",
    "stage": "Rosé",
    "img": "thumbs/g06m02.webp",
@@ -626,6 +773,7 @@
   {
    "id": "g06m03",
    "group": "BLACKPINK",
+   "gen": 4,
    "name": "金智秀",
    "stage": "Jisoo",
    "img": "thumbs/g06m03.webp",
@@ -635,6 +783,7 @@
   {
    "id": "g06m04",
    "group": "BLACKPINK",
+   "gen": 4,
    "name": "金珍妮",
    "stage": "Jennie",
    "img": "thumbs/g06m04.webp",
@@ -644,6 +793,7 @@
   {
    "id": "md81d3bb7",
    "group": "Brown Eyed Girls",
+   "gen": 2,
    "name": "孙佳仁",
    "stage": "Gain",
    "img": "thumbs/md81d3bb7.webp",
@@ -653,6 +803,7 @@
   {
    "id": "mc29b01d2",
    "group": "Brown Eyed Girls",
+   "gen": 2,
    "name": "朴孝珍",
    "stage": "Narsha",
    "img": "thumbs/mc29b01d2.webp",
@@ -662,6 +813,7 @@
   {
    "id": "mce07abde",
    "group": "Brown Eyed Girls",
+   "gen": 2,
    "name": "赵美惠",
    "stage": "Miryo",
    "img": "thumbs/mce07abde.webp",
@@ -671,6 +823,7 @@
   {
    "id": "m3eaa821b",
    "group": "Brown Eyed Girls",
+   "gen": 2,
    "name": "金孝珍",
    "stage": "JeA",
    "img": "thumbs/m3eaa821b.webp",
@@ -680,6 +833,7 @@
   {
    "id": "m23cd7af4",
    "group": "Chakra",
+   "gen": 1,
    "name": "宝娜",
    "stage": "Bona",
    "img": "thumbs/m23cd7af4.webp",
@@ -689,6 +843,7 @@
   {
    "id": "m2fa50233",
    "group": "Chakra",
+   "gen": 1,
    "name": "李妮",
    "stage": "Eani",
    "img": "thumbs/m2fa50233.webp",
@@ -698,6 +853,7 @@
   {
    "id": "m3187daef",
    "group": "Chakra",
+   "gen": 1,
    "name": "李恩",
    "stage": "Eun",
    "img": "thumbs/m3187daef.webp",
@@ -707,6 +863,7 @@
   {
    "id": "mb604ada7",
    "group": "Chakra",
+   "gen": 1,
    "name": "皇甫惠贞",
    "stage": "Hwangbo",
    "img": "thumbs/mb604ada7.webp",
@@ -716,6 +873,7 @@
   {
    "id": "mf216f837",
    "group": "Chakra",
+   "gen": 1,
    "name": "郑丽媛",
    "stage": "Ryeowon",
    "img": "thumbs/mf216f837.webp",
@@ -725,6 +883,7 @@
   {
    "id": "m07d57c92",
    "group": "EVERGLOW",
+   "gen": 5,
    "name": "曹世林",
    "stage": "Onda",
    "img": "thumbs/m07d57c92.webp",
@@ -734,6 +893,7 @@
   {
    "id": "m64e20f94",
    "group": "EVERGLOW",
+   "gen": 5,
    "name": "朴智媛",
    "stage": "E:U",
    "img": "thumbs/m64e20f94.webp",
@@ -743,6 +903,7 @@
   {
    "id": "m671d4b98",
    "group": "EVERGLOW",
+   "gen": 5,
    "name": "王怡人",
    "stage": "Yiren",
    "img": "thumbs/m671d4b98.webp",
@@ -752,6 +913,7 @@
   {
    "id": "m82b07abe",
    "group": "EVERGLOW",
+   "gen": 5,
    "name": "许庾琳",
    "stage": "Aisha",
    "img": "thumbs/m82b07abe.webp",
@@ -761,6 +923,7 @@
   {
    "id": "m50a19eff",
    "group": "EVERGLOW",
+   "gen": 5,
    "name": "金施贤",
    "stage": "Sihyeon",
    "img": "thumbs/m50a19eff.webp",
@@ -770,6 +933,7 @@
   {
    "id": "me5b8e2fe",
    "group": "EVERGLOW",
+   "gen": 5,
    "name": "韩恩智",
    "stage": "Mia",
    "img": "thumbs/me5b8e2fe.webp",
@@ -779,6 +943,7 @@
   {
    "id": "g07m01",
    "group": "EXID",
+   "gen": 3,
    "name": "安喜延",
    "stage": "Hani",
    "img": "thumbs/g07m01.webp",
@@ -788,6 +953,7 @@
   {
    "id": "g07m02",
    "group": "EXID",
+   "gen": 3,
    "name": "安孝珍",
    "stage": "LE",
    "img": "thumbs/g07m02.webp",
@@ -797,6 +963,7 @@
   {
    "id": "g07m03",
    "group": "EXID",
+   "gen": 3,
    "name": "徐慧潾",
    "stage": "Hyelin",
    "img": "thumbs/g07m03.webp",
@@ -806,6 +973,7 @@
   {
    "id": "g07m04",
    "group": "EXID",
+   "gen": 3,
    "name": "朴正花",
    "stage": "Jeonghwa",
    "img": "thumbs/g07m04.webp",
@@ -815,6 +983,7 @@
   {
    "id": "g07m05",
    "group": "EXID",
+   "gen": 3,
    "name": "许率智",
    "stage": "Solji",
    "img": "thumbs/g07m05.webp",
@@ -824,6 +993,7 @@
   {
    "id": "g08m01",
    "group": "f(x)",
+   "gen": 2,
    "name": "刘逸云",
    "stage": "Amber",
    "img": "thumbs/g08m01.webp",
@@ -833,6 +1003,7 @@
   {
    "id": "g08m02",
    "group": "f(x)",
+   "gen": 2,
    "name": "宋茜",
    "stage": "Victoria",
    "img": "thumbs/g08m02.webp",
@@ -842,6 +1013,7 @@
   {
    "id": "g08m03",
    "group": "f(x)",
+   "gen": 2,
    "name": "朴善怜",
    "stage": "Luna",
    "img": "thumbs/g08m03.webp",
@@ -851,6 +1023,7 @@
   {
    "id": "g08m04",
    "group": "f(x)",
+   "gen": 2,
    "name": "郑秀晶",
    "stage": "Krystal",
    "img": "thumbs/g08m04.webp",
@@ -860,6 +1033,7 @@
   {
    "id": "m12a4f8c1",
    "group": "Fin.K.L",
+   "gen": 1,
    "name": "成宥利",
    "stage": "Yuri",
    "img": "thumbs/m12a4f8c1.webp",
@@ -869,6 +1043,7 @@
   {
    "id": "m973aa11d",
    "group": "Fin.K.L",
+   "gen": 1,
    "name": "李孝利",
    "stage": "Hyori",
    "img": "thumbs/m973aa11d.webp",
@@ -878,6 +1053,7 @@
   {
    "id": "mb418d0cb",
    "group": "Fin.K.L",
+   "gen": 1,
    "name": "李真",
    "stage": "Jin",
    "img": "thumbs/mb418d0cb.webp",
@@ -887,6 +1063,7 @@
   {
    "id": "m99482994",
    "group": "Fin.K.L",
+   "gen": 1,
    "name": "玉珠贤",
    "stage": "Joohyun",
    "img": "thumbs/m99482994.webp",
@@ -896,6 +1073,7 @@
   {
    "id": "g09m01",
    "group": "fromis_9",
+   "gen": 5,
    "name": "宋河英",
    "stage": "Hayoung",
    "img": "thumbs/g09m01.webp",
@@ -905,6 +1083,7 @@
   {
    "id": "g09m02",
    "group": "fromis_9",
+   "gen": 5,
    "name": "朴池原",
    "stage": "Jiwon",
    "img": "thumbs/g09m02.webp",
@@ -914,6 +1093,7 @@
   {
    "id": "g09m03",
    "group": "fromis_9",
+   "gen": 5,
    "name": "李娜炅",
    "stage": "Nagyung",
    "img": "thumbs/g09m03.webp",
@@ -923,6 +1103,7 @@
   {
    "id": "g09m04",
    "group": "fromis_9",
+   "gen": 5,
    "name": "李采映",
    "stage": "Chaeyoung",
    "img": "thumbs/g09m04.webp",
@@ -932,6 +1113,7 @@
   {
    "id": "g09m05",
    "group": "fromis_9",
+   "gen": 5,
    "name": "白知宪",
    "stage": "Jiheon",
    "img": "thumbs/g09m05.webp",
@@ -941,6 +1123,7 @@
   {
    "id": "g10m01",
    "group": "GFRIEND",
+   "gen": 4,
    "name": "丁恩妃",
    "stage": "Eunha",
    "img": "thumbs/g10m01.webp",
@@ -950,6 +1133,7 @@
   {
    "id": "g10m02",
    "group": "GFRIEND",
+   "gen": 4,
    "name": "崔俞娜",
    "stage": "Yuju",
    "img": "thumbs/g10m02.webp",
@@ -959,6 +1143,7 @@
   {
    "id": "g10m03",
    "group": "GFRIEND",
+   "gen": 4,
    "name": "郑艺琳",
    "stage": "Yerin",
    "img": "thumbs/g10m03.webp",
@@ -968,6 +1153,7 @@
   {
    "id": "g10m04",
    "group": "GFRIEND",
+   "gen": 4,
    "name": "金艺源",
    "stage": "Umji",
    "img": "thumbs/g10m04.webp",
@@ -977,6 +1163,7 @@
   {
    "id": "g10m05",
    "group": "GFRIEND",
+   "gen": 4,
    "name": "金韶情",
    "stage": "Sowon",
    "img": "thumbs/g10m05.webp",
@@ -986,6 +1173,7 @@
   {
    "id": "g10m06",
    "group": "GFRIEND",
+   "gen": 4,
    "name": "黄恩妃",
    "stage": "SinB",
    "img": "thumbs/g10m06.webp",
@@ -995,6 +1183,7 @@
   {
    "id": "mf46f6499",
    "group": "Girl's Day",
+   "gen": 3,
    "name": "方敏雅",
    "stage": "Minah",
    "img": "thumbs/mf46f6499.webp",
@@ -1004,6 +1193,7 @@
   {
    "id": "m88b96862",
    "group": "Girl's Day",
+   "gen": 3,
    "name": "朴素珍",
    "stage": "Sojin",
    "img": "thumbs/m88b96862.webp",
@@ -1013,6 +1203,7 @@
   {
    "id": "m7fd21fcd",
    "group": "Girl's Day",
+   "gen": 3,
    "name": "李惠利",
    "stage": "Hyeri",
    "img": "thumbs/m7fd21fcd.webp",
@@ -1022,6 +1213,7 @@
   {
    "id": "m49cee67e",
    "group": "Girl's Day",
+   "gen": 3,
    "name": "金亚荣",
    "stage": "Yura",
    "img": "thumbs/m49cee67e.webp",
@@ -1031,6 +1223,7 @@
   {
    "id": "g11m01",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "崔秀英",
    "stage": "Sooyoung",
    "img": "thumbs/g11m01.webp",
@@ -1040,6 +1233,7 @@
   {
    "id": "g11m02",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "徐朱玄",
    "stage": "Seohyun",
    "img": "thumbs/g11m02.webp",
@@ -1049,6 +1243,7 @@
   {
    "id": "g11m03",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "权俞利",
    "stage": "Yuri",
    "img": "thumbs/g11m03.webp",
@@ -1058,6 +1253,7 @@
   {
    "id": "g11m04",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "李顺圭",
    "stage": "Sunny",
    "img": "thumbs/g11m04.webp",
@@ -1067,6 +1263,7 @@
   {
    "id": "g11m05",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "林润妸",
    "stage": "Yoona",
    "img": "thumbs/g11m05.webp",
@@ -1076,6 +1273,7 @@
   {
    "id": "g11m06",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "金孝渊",
    "stage": "Hyoyeon",
    "img": "thumbs/g11m06.webp",
@@ -1085,6 +1283,7 @@
   {
    "id": "g11m07",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "金泰妍",
    "stage": "Taeyeon",
    "img": "thumbs/g11m07.webp",
@@ -1094,6 +1293,7 @@
   {
    "id": "g11m08",
    "group": "Girls' Generation",
+   "gen": 2,
    "name": "黄美英",
    "stage": "Tiffany",
    "img": "thumbs/g11m08.webp",
@@ -1103,6 +1303,7 @@
   {
    "id": "g12m01",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "Carmen",
    "stage": "Carmen",
    "img": "thumbs/g12m01.webp",
@@ -1112,6 +1313,7 @@
   {
    "id": "g12m02",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "卢惟娜",
    "stage": "A-na",
    "img": "thumbs/g12m02.webp",
@@ -1121,6 +1323,7 @@
   {
    "id": "g12m03",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "崔志宇",
    "stage": "Jiwoo",
    "img": "thumbs/g12m03.webp",
@@ -1130,6 +1333,7 @@
   {
    "id": "g12m04",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "柳河览",
    "stage": "Yuha",
    "img": "thumbs/g12m04.webp",
@@ -1139,6 +1343,7 @@
   {
    "id": "g12m05",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "郑以安",
    "stage": "Ian",
    "img": "thumbs/g12m05.webp",
@@ -1148,6 +1353,7 @@
   {
    "id": "g12m06",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "金主恩",
    "stage": "Juun",
    "img": "thumbs/g12m06.webp",
@@ -1157,6 +1363,7 @@
   {
    "id": "g12m07",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "金多绚",
    "stage": "Stella",
    "img": "thumbs/g12m07.webp",
@@ -1166,6 +1373,7 @@
   {
    "id": "g12m08",
    "group": "Hearts2Hearts",
+   "gen": 6,
    "name": "金奈延",
    "stage": "Ye-on",
    "img": "thumbs/g12m08.webp",
@@ -1175,6 +1383,7 @@
   {
    "id": "g13m01",
    "group": "i-dle",
+   "gen": 5,
    "name": "Minnie",
    "stage": "Minnie",
    "img": "thumbs/g13m01.webp",
@@ -1184,6 +1393,7 @@
   {
    "id": "g13m02",
    "group": "i-dle",
+   "gen": 5,
    "name": "叶舒华",
    "stage": "Shuhua",
    "img": "thumbs/g13m02.webp",
@@ -1193,6 +1403,7 @@
   {
    "id": "g13m03",
    "group": "i-dle",
+   "gen": 5,
    "name": "宋雨琦",
    "stage": "Yuqi",
    "img": "thumbs/g13m03.webp",
@@ -1202,6 +1413,7 @@
   {
    "id": "g13m04",
    "group": "i-dle",
+   "gen": 5,
    "name": "曺薇娟",
    "stage": "Miyeon",
    "img": "thumbs/g13m04.webp",
@@ -1211,6 +1423,7 @@
   {
    "id": "g13m05",
    "group": "i-dle",
+   "gen": 5,
    "name": "田小娟",
    "stage": "Soyeon",
    "img": "thumbs/g13m05.webp",
@@ -1220,6 +1433,7 @@
   {
    "id": "g14m01",
    "group": "ILLIT",
+   "gen": 6,
    "name": "卢玧我",
    "stage": "Yunah",
    "img": "thumbs/g14m01.webp",
@@ -1229,6 +1443,7 @@
   {
    "id": "g14m02",
    "group": "ILLIT",
+   "gen": 6,
    "name": "境萌花",
    "stage": "Moka",
    "img": "thumbs/g14m02.webp",
@@ -1238,6 +1453,7 @@
   {
    "id": "g14m03",
    "group": "ILLIT",
+   "gen": 6,
    "name": "外园彩羽",
    "stage": "Iroha",
    "img": "thumbs/g14m03.webp",
@@ -1247,6 +1463,7 @@
   {
    "id": "g14m04",
    "group": "ILLIT",
+   "gen": 6,
    "name": "朴慜柱",
    "stage": "Minju",
    "img": "thumbs/g14m04.webp",
@@ -1256,6 +1473,7 @@
   {
    "id": "g14m05",
    "group": "ILLIT",
+   "gen": 6,
    "name": "李沅禧",
    "stage": "Wonhee",
    "img": "thumbs/g14m05.webp",
@@ -1265,6 +1483,7 @@
   {
    "id": "g15m01",
    "group": "ITZY",
+   "gen": 5,
    "name": "崔智寿",
    "stage": "Lia",
    "img": "thumbs/g15m01.webp",
@@ -1274,6 +1493,7 @@
   {
    "id": "g15m02",
    "group": "ITZY",
+   "gen": 5,
    "name": "李彩领",
    "stage": "Chaeryeong",
    "img": "thumbs/g15m02.webp",
@@ -1283,6 +1503,7 @@
   {
    "id": "g15m03",
    "group": "ITZY",
+   "gen": 5,
    "name": "申有娜",
    "stage": "Yuna",
    "img": "thumbs/g15m03.webp",
@@ -1292,6 +1513,7 @@
   {
    "id": "g15m04",
    "group": "ITZY",
+   "gen": 5,
    "name": "申留真",
    "stage": "Ryujin",
    "img": "thumbs/g15m04.webp",
@@ -1301,6 +1523,7 @@
   {
    "id": "g15m05",
    "group": "ITZY",
+   "gen": 5,
    "name": "黄礼志",
    "stage": "Yeji",
    "img": "thumbs/g15m05.webp",
@@ -1310,6 +1533,7 @@
   {
    "id": "g16m01",
    "group": "IVE",
+   "gen": 5,
    "name": "安宥真",
    "stage": "Yujin",
    "img": "thumbs/g16m01.webp",
@@ -1319,6 +1543,7 @@
   {
    "id": "g16m02",
    "group": "IVE",
+   "gen": 5,
    "name": "张元英",
    "stage": "Wonyoung",
    "img": "thumbs/g16m02.webp",
@@ -1328,6 +1553,7 @@
   {
    "id": "g16m03",
    "group": "IVE",
+   "gen": 5,
    "name": "李贤瑞",
    "stage": "Leeseo",
    "img": "thumbs/g16m03.webp",
@@ -1337,6 +1563,7 @@
   {
    "id": "g16m04",
    "group": "IVE",
+   "gen": 5,
    "name": "直井怜",
    "stage": "Rei",
    "img": "thumbs/g16m04.webp",
@@ -1346,6 +1573,7 @@
   {
    "id": "g16m05",
    "group": "IVE",
+   "gen": 5,
    "name": "金志垣",
    "stage": "Liz",
    "img": "thumbs/g16m05.webp",
@@ -1355,6 +1583,7 @@
   {
    "id": "g16m06",
    "group": "IVE",
+   "gen": 5,
    "name": "金秋天",
    "stage": "Gaeul",
    "img": "thumbs/g16m06.webp",
@@ -1364,6 +1593,7 @@
   {
    "id": "m09ca4cf5",
    "group": "izna",
+   "gen": 6,
    "name": "奈良井瑚瑚",
    "stage": "Koko",
    "img": "thumbs/m09ca4cf5.webp",
@@ -1373,6 +1603,7 @@
   {
    "id": "m7fcf3b03",
    "group": "izna",
+   "gen": 6,
    "name": "富冈茉衣",
    "stage": "Mai",
    "img": "thumbs/m7fcf3b03.webp",
@@ -1382,6 +1613,7 @@
   {
    "id": "m8fc3236d",
    "group": "izna",
+   "gen": 6,
    "name": "尹智允",
    "stage": "Jiyoon",
    "img": "thumbs/m8fc3236d.webp",
@@ -1391,6 +1623,7 @@
   {
    "id": "mc59c0217",
    "group": "izna",
+   "gen": 6,
    "name": "崔庭银",
    "stage": "Jungeun",
    "img": "thumbs/mc59c0217.webp",
@@ -1400,6 +1633,7 @@
   {
    "id": "mfce1d790",
    "group": "izna",
+   "gen": 6,
    "name": "方智玟",
    "stage": "Jeemin",
    "img": "thumbs/mfce1d790.webp",
@@ -1409,6 +1643,7 @@
   {
    "id": "m7d8d09f3",
    "group": "izna",
+   "gen": 6,
    "name": "柳莎朗",
    "stage": "Sarang",
    "img": "thumbs/m7d8d09f3.webp",
@@ -1418,6 +1653,7 @@
   {
    "id": "me6b407d5",
    "group": "izna",
+   "gen": 6,
    "name": "郑世菲",
    "stage": "Saebi",
    "img": "thumbs/me6b407d5.webp",
@@ -1427,6 +1663,7 @@
   {
    "id": "m699a0213",
    "group": "KARA",
+   "gen": 2,
    "name": "具荷拉",
    "stage": "Hara",
    "img": "thumbs/m699a0213.webp",
@@ -1436,6 +1673,7 @@
   {
    "id": "m1d0db49c",
    "group": "KARA",
+   "gen": 2,
    "name": "姜智英",
    "stage": "Jiyoung",
    "img": "thumbs/m1d0db49c.webp",
@@ -1445,6 +1683,7 @@
   {
    "id": "mcc34e17a",
    "group": "KARA",
+   "gen": 2,
    "name": "朴奎利",
    "stage": "Gyuri",
    "img": "thumbs/mcc34e17a.webp",
@@ -1454,6 +1693,7 @@
   {
    "id": "m69d58dab",
    "group": "KARA",
+   "gen": 2,
    "name": "许英智",
    "stage": "Youngji",
    "img": "thumbs/m69d58dab.webp",
@@ -1463,6 +1703,7 @@
   {
    "id": "m9e1ef0d6",
    "group": "KARA",
+   "gen": 2,
    "name": "郑妮可",
    "stage": "Nicole",
    "img": "thumbs/m9e1ef0d6.webp",
@@ -1472,6 +1713,7 @@
   {
    "id": "mf742d454",
    "group": "KARA",
+   "gen": 2,
    "name": "韩胜妍",
    "stage": "Seungyeon",
    "img": "thumbs/mf742d454.webp",
@@ -1481,6 +1723,7 @@
   {
    "id": "g17m01",
    "group": "KATSEYE",
+   "gen": 6,
    "name": "Daniela",
    "stage": "Daniela",
    "img": "thumbs/g17m01.webp",
@@ -1490,6 +1733,7 @@
   {
    "id": "g17m02",
    "group": "KATSEYE",
+   "gen": 6,
    "name": "Lara",
    "stage": "Lara",
    "img": "thumbs/g17m02.webp",
@@ -1499,6 +1743,7 @@
   {
    "id": "g17m03",
    "group": "KATSEYE",
+   "gen": 6,
    "name": "Manon",
    "stage": "Manon",
    "img": "thumbs/g17m03.webp",
@@ -1508,6 +1753,7 @@
   {
    "id": "g17m04",
    "group": "KATSEYE",
+   "gen": 6,
    "name": "Megan",
    "stage": "Megan",
    "img": "thumbs/g17m04.webp",
@@ -1517,6 +1763,7 @@
   {
    "id": "g17m05",
    "group": "KATSEYE",
+   "gen": 6,
    "name": "Sophia",
    "stage": "Sophia",
    "img": "thumbs/g17m05.webp",
@@ -1526,6 +1773,7 @@
   {
    "id": "g17m06",
    "group": "KATSEYE",
+   "gen": 6,
    "name": "Yoonchae",
    "stage": "Yoonchae",
    "img": "thumbs/g17m06.webp",
@@ -1535,6 +1783,7 @@
   {
    "id": "g18m01",
    "group": "Kep1er",
+   "gen": 5,
    "name": "休宁巴伊叶",
    "stage": "Huening Bahiyyih",
    "img": "thumbs/g18m01.webp",
@@ -1544,6 +1793,7 @@
   {
    "id": "g18m02",
    "group": "Kep1er",
+   "gen": 5,
    "name": "崔有真",
    "stage": "Yujin",
    "img": "thumbs/g18m02.webp",
@@ -1553,6 +1803,7 @@
   {
    "id": "g18m03",
    "group": "Kep1er",
+   "gen": 5,
    "name": "江崎光",
    "stage": "Hikaru",
    "img": "thumbs/g18m03.webp",
@@ -1562,6 +1813,7 @@
   {
    "id": "g18m04",
    "group": "Kep1er",
+   "gen": 5,
    "name": "沈小婷",
    "stage": "Xiaoting",
    "img": "thumbs/g18m04.webp",
@@ -1571,6 +1823,7 @@
   {
    "id": "g18m05",
    "group": "Kep1er",
+   "gen": 5,
    "name": "金多娟",
    "stage": "Dayeon",
    "img": "thumbs/g18m05.webp",
@@ -1580,6 +1833,7 @@
   {
    "id": "g18m06",
    "group": "Kep1er",
+   "gen": 5,
    "name": "金采炫",
    "stage": "Chaehyun",
    "img": "thumbs/g18m06.webp",
@@ -1589,6 +1843,7 @@
   {
    "id": "g19m01",
    "group": "KiiiKiii",
+   "gen": 6,
    "name": "徐知裕",
    "stage": "Jiyu",
    "img": "thumbs/g19m01.webp",
@@ -1598,6 +1853,7 @@
   {
    "id": "g19m02",
    "group": "KiiiKiii",
+   "gen": 6,
    "name": "朴祉禹",
    "stage": "Kya",
    "img": "thumbs/g19m02.webp",
@@ -1607,6 +1863,7 @@
   {
    "id": "g19m03",
    "group": "KiiiKiii",
+   "gen": 6,
    "name": "李修旻",
    "stage": "Leesol",
    "img": "thumbs/g19m03.webp",
@@ -1616,6 +1873,7 @@
   {
    "id": "g19m04",
    "group": "KiiiKiii",
+   "gen": 6,
    "name": "李守彬",
    "stage": "Sui",
    "img": "thumbs/g19m04.webp",
@@ -1625,6 +1883,7 @@
   {
    "id": "g19m05",
    "group": "KiiiKiii",
+   "gen": 6,
    "name": "郭河音",
    "stage": "Haum",
    "img": "thumbs/g19m05.webp",
@@ -1634,6 +1893,7 @@
   {
    "id": "mc74f8c3a",
    "group": "KISS OF LIFE",
+   "gen": 6,
    "name": "Natty",
    "stage": "Natty",
    "img": "thumbs/mc74f8c3a.webp",
@@ -1643,6 +1903,7 @@
   {
    "id": "ma4bd47e5",
    "group": "KISS OF LIFE",
+   "gen": 6,
    "name": "元天空",
    "stage": "Haneul",
    "img": "thumbs/ma4bd47e5.webp",
@@ -1652,6 +1913,7 @@
   {
    "id": "m5d9531ad",
    "group": "KISS OF LIFE",
+   "gen": 6,
    "name": "沈惠媛",
    "stage": "Belle",
    "img": "thumbs/m5d9531ad.webp",
@@ -1661,6 +1923,7 @@
   {
    "id": "me8c9cc87",
    "group": "KISS OF LIFE",
+   "gen": 6,
    "name": "韩茱莉",
    "stage": "Julie",
    "img": "thumbs/me8c9cc87.webp",
@@ -1670,6 +1933,7 @@
   {
    "id": "g20m01",
    "group": "LE SSERAFIM",
+   "gen": 5,
    "name": "中村一叶",
    "stage": "Kazuha",
    "img": "thumbs/g20m01.webp",
@@ -1679,6 +1943,7 @@
   {
    "id": "g20m02",
    "group": "LE SSERAFIM",
+   "gen": 5,
    "name": "宫胁咲良",
    "stage": "Sakura",
    "img": "thumbs/g20m02.webp",
@@ -1688,6 +1953,7 @@
   {
    "id": "g20m03",
    "group": "LE SSERAFIM",
+   "gen": 5,
    "name": "洪恩采",
    "stage": "Eunchae",
    "img": "thumbs/g20m03.webp",
@@ -1697,6 +1963,7 @@
   {
    "id": "g20m04",
    "group": "LE SSERAFIM",
+   "gen": 5,
    "name": "许允真",
    "stage": "Yunjin",
    "img": "thumbs/g20m04.webp",
@@ -1706,6 +1973,7 @@
   {
    "id": "g20m05",
    "group": "LE SSERAFIM",
+   "gen": 5,
    "name": "金采源",
    "stage": "Chaewon",
    "img": "thumbs/g20m05.webp",
@@ -1715,6 +1983,7 @@
   {
    "id": "m4f7b8fb0",
    "group": "LOONA",
+   "gen": 5,
    "name": "孙慧舟",
    "stage": "Olivia Hye",
    "img": "thumbs/m4f7b8fb0.webp",
@@ -1724,6 +1993,7 @@
   {
    "id": "mb30f12db",
    "group": "LOONA",
+   "gen": 5,
    "name": "崔冧",
    "stage": "Choerry",
    "img": "thumbs/mb30f12db.webp",
@@ -1733,6 +2003,7 @@
   {
    "id": "md4bad33f",
    "group": "LOONA",
+   "gen": 5,
    "name": "朴彩媛",
    "stage": "GoWon",
    "img": "thumbs/md4bad33f.webp",
@@ -1742,6 +2013,7 @@
   {
    "id": "m8ea5f3c9",
    "group": "LOONA",
+   "gen": 5,
    "name": "林汝真",
    "stage": "YeoJin",
    "img": "thumbs/m8ea5f3c9.webp",
@@ -1751,6 +2023,7 @@
   {
    "id": "mb94e14fb",
    "group": "LOONA",
+   "gen": 5,
    "name": "河秀映",
    "stage": "Yves",
    "img": "thumbs/mb94e14fb.webp",
@@ -1760,6 +2033,7 @@
   {
    "id": "m719f95e2",
    "group": "LOONA",
+   "gen": 5,
    "name": "田姬振",
    "stage": "HeeJin",
    "img": "thumbs/m719f95e2.webp",
@@ -1769,6 +2043,7 @@
   {
    "id": "mb48e1a79",
    "group": "LOONA",
+   "gen": 5,
    "name": "赵夏涩",
    "stage": "HaSeul",
    "img": "thumbs/mb48e1a79.webp",
@@ -1778,6 +2053,7 @@
   {
    "id": "m3b68efc4",
    "group": "LOONA",
+   "gen": 5,
    "name": "郑真率",
    "stage": "JinSoul",
    "img": "thumbs/m3b68efc4.webp",
@@ -1787,6 +2063,7 @@
   {
    "id": "me5c2412c",
    "group": "LOONA",
+   "gen": 5,
    "name": "金定恩",
    "stage": "KimLip",
    "img": "thumbs/me5c2412c.webp",
@@ -1796,6 +2073,7 @@
   {
    "id": "m2a0006cd",
    "group": "LOONA",
+   "gen": 5,
    "name": "金智雨",
    "stage": "Chuu",
    "img": "thumbs/m2a0006cd.webp",
@@ -1805,6 +2083,7 @@
   {
    "id": "mf14e57a6",
    "group": "LOONA",
+   "gen": 5,
    "name": "金贤真",
    "stage": "HyunJin",
    "img": "thumbs/mf14e57a6.webp",
@@ -1814,6 +2093,7 @@
   {
    "id": "m46b4b723",
    "group": "LOONA",
+   "gen": 5,
    "name": "黄珈熙",
    "stage": "ViVi",
    "img": "thumbs/m46b4b723.webp",
@@ -1823,6 +2103,7 @@
   {
    "id": "g21m01",
    "group": "MAMAMOO",
+   "gen": 4,
    "name": "丁辉人",
    "stage": "Wheein",
    "img": "thumbs/g21m01.webp",
@@ -1832,6 +2113,7 @@
   {
    "id": "g21m02",
    "group": "MAMAMOO",
+   "gen": 4,
    "name": "安惠真",
    "stage": "Hwasa",
    "img": "thumbs/g21m02.webp",
@@ -1841,6 +2123,7 @@
   {
    "id": "g21m03",
    "group": "MAMAMOO",
+   "gen": 4,
    "name": "文星伊",
    "stage": "Moonbyul",
    "img": "thumbs/g21m03.webp",
@@ -1850,6 +2133,7 @@
   {
    "id": "g21m04",
    "group": "MAMAMOO",
+   "gen": 4,
    "name": "金容仙",
    "stage": "Solar",
    "img": "thumbs/g21m04.webp",
@@ -1859,6 +2143,7 @@
   {
    "id": "g22m01",
    "group": "MEOVV",
+   "gen": 6,
    "name": "Ella",
    "stage": "Ella",
    "img": "thumbs/g22m01.webp",
@@ -1868,6 +2153,7 @@
   {
    "id": "g22m02",
    "group": "MEOVV",
+   "gen": 6,
    "name": "李嘉元",
    "stage": "Gawon",
    "img": "thumbs/g22m02.webp",
@@ -1877,6 +2163,7 @@
   {
    "id": "g22m03",
    "group": "MEOVV",
+   "gen": 6,
    "name": "田中杏奈",
    "stage": "Anna",
    "img": "thumbs/g22m03.webp",
@@ -1886,6 +2173,7 @@
   {
    "id": "g22m04",
    "group": "MEOVV",
+   "gen": 6,
    "name": "罗潾",
    "stage": "Narin",
    "img": "thumbs/g22m04.webp",
@@ -1895,6 +2183,7 @@
   {
    "id": "g22m05",
    "group": "MEOVV",
+   "gen": 6,
    "name": "金粹仁",
    "stage": "Sooin",
    "img": "thumbs/g22m05.webp",
@@ -1904,6 +2193,7 @@
   {
    "id": "g23m01",
    "group": "miss A",
+   "gen": 3,
    "name": "孟佳",
    "stage": "Jia",
    "img": "thumbs/g23m01.webp",
@@ -1913,6 +2203,7 @@
   {
    "id": "g23m02",
    "group": "miss A",
+   "gen": 3,
    "name": "李敏英",
    "stage": "Min",
    "img": "thumbs/g23m02.webp",
@@ -1922,6 +2213,7 @@
   {
    "id": "g23m03",
    "group": "miss A",
+   "gen": 3,
    "name": "王霏霏",
    "stage": "Fei",
    "img": "thumbs/g23m03.webp",
@@ -1931,6 +2223,7 @@
   {
    "id": "g23m04",
    "group": "miss A",
+   "gen": 3,
    "name": "裴秀智",
    "stage": "Suzy",
    "img": "thumbs/g23m04.webp",
@@ -1940,6 +2233,7 @@
   {
    "id": "m4a8bad2c",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "成智筵",
    "stage": "Jane",
    "img": "thumbs/m4a8bad2c.webp",
@@ -1949,6 +2243,7 @@
   {
    "id": "m9d582d94",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "李周湲",
    "stage": "JooE",
    "img": "thumbs/m9d582d94.webp",
@@ -1958,6 +2253,7 @@
   {
    "id": "m8b9a3a31",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "李多斌",
    "stage": "Yeonwoo",
    "img": "thumbs/m8b9a3a31.webp",
@@ -1967,6 +2263,7 @@
   {
    "id": "m264a3856",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "李娥仁",
    "stage": "Ahin",
    "img": "thumbs/m264a3856.webp",
@@ -1976,6 +2273,7 @@
   {
    "id": "mfda5a0ca",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "李慧彬",
    "stage": "Hyebin",
    "img": "thumbs/mfda5a0ca.webp",
@@ -1985,6 +2283,7 @@
   {
    "id": "m2d36a610",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "李承利",
    "stage": "Nancy",
    "img": "thumbs/m2d36a610.webp",
@@ -1994,6 +2293,7 @@
   {
    "id": "m51a85157",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "柳贞安",
    "stage": "Daisy",
    "img": "thumbs/m51a85157.webp",
@@ -2003,6 +2303,7 @@
   {
    "id": "m96797bd5",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "金娜允",
    "stage": "Nayun",
    "img": "thumbs/m96797bd5.webp",
@@ -2012,6 +2313,7 @@
   {
    "id": "m85c21f80",
    "group": "MOMOLAND",
+   "gen": 4,
    "name": "金泰河",
    "stage": "Taeha",
    "img": "thumbs/m85c21f80.webp",
@@ -2021,6 +2323,7 @@
   {
    "id": "g24m01",
    "group": "NewJeans",
+   "gen": 5,
    "name": "姜谐潾",
    "stage": "Haerin",
    "img": "thumbs/g24m01.webp",
@@ -2030,6 +2333,7 @@
   {
    "id": "g24m02",
    "group": "NewJeans",
+   "gen": 5,
    "name": "李惠仁",
    "stage": "Hyein",
    "img": "thumbs/g24m02.webp",
@@ -2039,6 +2343,7 @@
   {
    "id": "g24m03",
    "group": "NewJeans",
+   "gen": 5,
    "name": "范玉欣",
    "stage": "Hanni",
    "img": "thumbs/g24m03.webp",
@@ -2048,6 +2353,7 @@
   {
    "id": "g24m04",
    "group": "NewJeans",
+   "gen": 5,
    "name": "金玟池",
    "stage": "Minji",
    "img": "thumbs/g24m04.webp",
@@ -2057,6 +2363,7 @@
   {
    "id": "g25m01",
    "group": "NMIXX",
+   "gen": 5,
    "name": "吴海嫄",
    "stage": "Haewon",
    "img": "thumbs/g25m01.webp",
@@ -2066,6 +2373,7 @@
   {
    "id": "g25m02",
    "group": "NMIXX",
+   "gen": 5,
    "name": "张圭珍",
    "stage": "Kyujin",
    "img": "thumbs/g25m02.webp",
@@ -2075,6 +2383,7 @@
   {
    "id": "g25m03",
    "group": "NMIXX",
+   "gen": 5,
    "name": "朴珍",
    "stage": "Lily",
    "img": "thumbs/g25m03.webp",
@@ -2084,6 +2393,7 @@
   {
    "id": "g25m04",
    "group": "NMIXX",
+   "gen": 5,
    "name": "薛仑娥",
    "stage": "Sullyoon",
    "img": "thumbs/g25m04.webp",
@@ -2093,6 +2403,7 @@
   {
    "id": "g25m05",
    "group": "NMIXX",
+   "gen": 5,
    "name": "裴真率",
    "stage": "Bae",
    "img": "thumbs/g25m05.webp",
@@ -2102,6 +2413,7 @@
   {
    "id": "g25m06",
    "group": "NMIXX",
+   "gen": 5,
    "name": "金智佑",
    "stage": "Jiwoo",
    "img": "thumbs/g25m06.webp",
@@ -2111,6 +2423,7 @@
   {
    "id": "me3c9a419",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "刘是我",
    "stage": "YooA",
    "img": "thumbs/me3c9a419.webp",
@@ -2120,6 +2433,7 @@
   {
    "id": "m7ab22cda",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "崔乂园",
    "stage": "Arin",
    "img": "thumbs/m7ab22cda.webp",
@@ -2129,6 +2443,7 @@
   {
    "id": "mcfe80132",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "崔孝定",
    "stage": "Hyojung",
    "img": "thumbs/mcfe80132.webp",
@@ -2138,6 +2453,7 @@
   {
    "id": "m07a0e103",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "玄胜熙",
    "stage": "Seunghee",
    "img": "thumbs/m07a0e103.webp",
@@ -2147,6 +2463,7 @@
   {
    "id": "m073df87e",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "申惠真",
    "stage": "JinE",
    "img": "thumbs/m073df87e.webp",
@@ -2156,6 +2473,7 @@
   {
    "id": "m41aa02d5",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "裴有彬",
    "stage": "Binnie",
    "img": "thumbs/m41aa02d5.webp",
@@ -2165,6 +2483,7 @@
   {
    "id": "m58506873",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "金祉呼",
    "stage": "Jiho",
    "img": "thumbs/m58506873.webp",
@@ -2174,6 +2493,7 @@
   {
    "id": "m99f60616",
    "group": "Oh My Girl",
+   "gen": 4,
    "name": "金美贤",
    "stage": "Mimi",
    "img": "thumbs/m99f60616.webp",
@@ -2183,6 +2503,7 @@
   {
    "id": "g26m01",
    "group": "Red Velvet",
+   "gen": 4,
    "name": "孙承完",
    "stage": "Wendy",
    "img": "thumbs/g26m01.webp",
@@ -2192,6 +2513,7 @@
   {
    "id": "g26m02",
    "group": "Red Velvet",
+   "gen": 4,
    "name": "康瑟琪",
    "stage": "Seulgi",
    "img": "thumbs/g26m02.webp",
@@ -2201,6 +2523,7 @@
   {
    "id": "g26m03",
    "group": "Red Velvet",
+   "gen": 4,
    "name": "朴秀荣",
    "stage": "Joy",
    "img": "thumbs/g26m03.webp",
@@ -2210,6 +2533,7 @@
   {
    "id": "g26m04",
    "group": "Red Velvet",
+   "gen": 4,
    "name": "裴珠泫",
    "stage": "Irene",
    "img": "thumbs/g26m04.webp",
@@ -2219,6 +2543,7 @@
   {
    "id": "g26m05",
    "group": "Red Velvet",
+   "gen": 4,
    "name": "金艺琳",
    "stage": "Yeri",
    "img": "thumbs/g26m05.webp",
@@ -2228,6 +2553,7 @@
   {
    "id": "mf6ff0215",
    "group": "RESCENE",
+   "gen": 6,
    "name": "伊藤南美",
    "stage": "Minami",
    "img": "thumbs/mf6ff0215.webp",
@@ -2237,6 +2563,7 @@
   {
    "id": "m3c76f57c",
    "group": "RESCENE",
+   "gen": 6,
    "name": "李睿彬",
    "stage": "May",
    "img": "thumbs/m3c76f57c.webp",
@@ -2246,6 +2573,7 @@
   {
    "id": "mf187b771",
    "group": "RESCENE",
+   "gen": 6,
    "name": "郑元伊",
    "stage": "Woni",
    "img": "thumbs/mf187b771.webp",
@@ -2255,6 +2583,7 @@
   {
    "id": "m3181ff39",
    "group": "RESCENE",
+   "gen": 6,
    "name": "金柯咏",
    "stage": "Zena",
    "img": "thumbs/m3181ff39.webp",
@@ -2264,6 +2593,7 @@
   {
    "id": "m3a3b8145",
    "group": "RESCENE",
+   "gen": 6,
    "name": "陈京誾",
    "stage": "Liv",
    "img": "thumbs/m3a3b8145.webp",
@@ -2273,6 +2603,7 @@
   {
    "id": "m3fdbbb28",
    "group": "S.E.S",
+   "gen": 1,
    "name": "刘秀英",
    "stage": "Shoo",
    "img": "thumbs/m3fdbbb28.webp",
@@ -2282,6 +2613,7 @@
   {
    "id": "m96f361e9",
    "group": "S.E.S",
+   "gen": 1,
    "name": "崔盛希",
    "stage": "Bada",
    "img": "thumbs/m96f361e9.webp",
@@ -2291,6 +2623,7 @@
   {
    "id": "mef415573",
    "group": "S.E.S",
+   "gen": 1,
    "name": "金柳真",
    "stage": "Eugene",
    "img": "thumbs/mef415573.webp",
@@ -2300,6 +2633,7 @@
   {
    "id": "m907c446b",
    "group": "SISTAR",
+   "gen": 3,
    "name": "姜智贤",
    "stage": "Soyou",
    "img": "thumbs/m907c446b.webp",
@@ -2309,6 +2643,7 @@
   {
    "id": "m77862233",
    "group": "SISTAR",
+   "gen": 3,
    "name": "尹宝拉",
    "stage": "Bora",
    "img": "thumbs/m77862233.webp",
@@ -2318,6 +2653,7 @@
   {
    "id": "m0b085535",
    "group": "SISTAR",
+   "gen": 3,
    "name": "金多顺",
    "stage": "Dasom",
    "img": "thumbs/m0b085535.webp",
@@ -2327,6 +2663,7 @@
   {
    "id": "m13c9d39a",
    "group": "SISTAR",
+   "gen": 3,
    "name": "金孝静",
    "stage": "Hyolyn",
    "img": "thumbs/m13c9d39a.webp",
@@ -2336,6 +2673,7 @@
   {
    "id": "g27m01",
    "group": "STAYC",
+   "gen": 5,
    "name": "尹势银",
    "stage": "Seeun",
    "img": "thumbs/g27m01.webp",
@@ -2345,6 +2683,7 @@
   {
    "id": "g27m02",
    "group": "STAYC",
+   "gen": 5,
    "name": "张叡恩",
    "stage": "J",
    "img": "thumbs/g27m02.webp",
@@ -2354,6 +2693,7 @@
   {
    "id": "g27m03",
    "group": "STAYC",
+   "gen": 5,
    "name": "朴莳恩",
    "stage": "Sieun",
    "img": "thumbs/g27m03.webp",
@@ -2363,6 +2703,7 @@
   {
    "id": "g27m04",
    "group": "STAYC",
+   "gen": 5,
    "name": "李采映",
    "stage": "ISA",
    "img": "thumbs/g27m04.webp",
@@ -2372,6 +2713,7 @@
   {
    "id": "g27m05",
    "group": "STAYC",
+   "gen": 5,
    "name": "沈姿润",
    "stage": "Yoon",
    "img": "thumbs/g27m05.webp",
@@ -2381,6 +2723,7 @@
   {
    "id": "g27m06",
    "group": "STAYC",
+   "gen": 5,
    "name": "裴秀珉",
    "stage": "Sumin",
    "img": "thumbs/g27m06.webp",
@@ -2390,6 +2733,7 @@
   {
    "id": "g28m01",
    "group": "T-ARA",
+   "gen": 2,
    "name": "咸恩静",
    "stage": "Eunjung",
    "img": "thumbs/g28m01.webp",
@@ -2399,6 +2743,7 @@
   {
    "id": "g28m02",
    "group": "T-ARA",
+   "gen": 2,
    "name": "朴孝敏",
    "stage": "Hyomin",
    "img": "thumbs/g28m02.webp",
@@ -2408,6 +2753,7 @@
   {
    "id": "g28m03",
    "group": "T-ARA",
+   "gen": 2,
    "name": "朴智妍",
    "stage": "Jiyeon",
    "img": "thumbs/g28m03.webp",
@@ -2417,6 +2763,7 @@
   {
    "id": "g28m04",
    "group": "T-ARA",
+   "gen": 2,
    "name": "李居丽",
    "stage": "Qri",
    "img": "thumbs/g28m04.webp",
@@ -2426,6 +2773,7 @@
   {
    "id": "g29m01",
    "group": "tripleS",
+   "gen": 6,
    "name": "Sullin",
    "stage": "Sullin",
    "img": "thumbs/g29m01.webp",
@@ -2435,6 +2783,7 @@
   {
    "id": "g29m02",
    "group": "tripleS",
+   "gen": 6,
    "name": "丁夏妍",
    "stage": "HaYeon",
    "img": "thumbs/g29m02.webp",
@@ -2444,6 +2793,7 @@
   {
    "id": "g29m03",
    "group": "tripleS",
+   "gen": 6,
    "name": "周彬",
    "stage": "JooBin",
    "img": "thumbs/g29m03.webp",
@@ -2453,6 +2803,7 @@
   {
    "id": "g29m04",
    "group": "tripleS",
+   "gen": 6,
    "name": "周心语",
    "stage": "Xinyu",
    "img": "thumbs/g29m04.webp",
@@ -2462,6 +2813,7 @@
   {
    "id": "g29m05",
    "group": "tripleS",
+   "gen": 6,
    "name": "嘉味元琴音",
    "stage": "Kotone",
    "img": "thumbs/g29m05.webp",
@@ -2471,6 +2823,7 @@
   {
    "id": "g29m06",
    "group": "tripleS",
+   "gen": 6,
    "name": "孔裕彬",
    "stage": "YuBin",
    "img": "thumbs/g29m06.webp",
@@ -2480,6 +2833,7 @@
   {
    "id": "g29m07",
    "group": "tripleS",
+   "gen": 6,
    "name": "尹舒妍",
    "stage": "SeoYeon",
    "img": "thumbs/g29m07.webp",
@@ -2489,6 +2843,7 @@
   {
    "id": "g29m08",
    "group": "tripleS",
+   "gen": 6,
    "name": "山田枫",
    "stage": "Kaede",
    "img": "thumbs/g29m08.webp",
@@ -2498,6 +2853,7 @@
   {
    "id": "g29m09",
    "group": "tripleS",
+   "gen": 6,
    "name": "川上凛",
    "stage": "Lynn",
    "img": "thumbs/g29m09.webp",
@@ -2507,6 +2863,7 @@
   {
    "id": "g29m10",
    "group": "tripleS",
+   "gen": 6,
    "name": "徐多贤",
    "stage": "DaHyun",
    "img": "thumbs/g29m10.webp",
@@ -2516,6 +2873,7 @@
   {
    "id": "g29m11",
    "group": "tripleS",
+   "gen": 6,
    "name": "朴昭玹",
    "stage": "SoHyun",
    "img": "thumbs/g29m11.webp",
@@ -2525,6 +2883,7 @@
   {
    "id": "g29m12",
    "group": "tripleS",
+   "gen": 6,
    "name": "朴示温",
    "stage": "ShiOn",
    "img": "thumbs/g29m12.webp",
@@ -2534,6 +2893,7 @@
   {
    "id": "g29m13",
    "group": "tripleS",
+   "gen": 6,
    "name": "李知禹",
    "stage": "JiWoo",
    "img": "thumbs/g29m13.webp",
@@ -2543,6 +2903,7 @@
   {
    "id": "g29m14",
    "group": "tripleS",
+   "gen": 6,
    "name": "池谞娫",
    "stage": "JiYeon",
    "img": "thumbs/g29m14.webp",
@@ -2552,6 +2913,7 @@
   {
    "id": "g29m15",
    "group": "tripleS",
+   "gen": 6,
    "name": "许念慈",
    "stage": "Nien",
    "img": "thumbs/g29m15.webp",
@@ -2561,6 +2923,7 @@
   {
    "id": "g29m16",
    "group": "tripleS",
+   "gen": 6,
    "name": "郑慧潾",
    "stage": "HyeRin",
    "img": "thumbs/g29m16.webp",
@@ -2570,6 +2933,7 @@
   {
    "id": "g29m17",
    "group": "tripleS",
+   "gen": 6,
    "name": "郑楷潾",
    "stage": "SeoAh",
    "img": "thumbs/g29m17.webp",
@@ -2579,6 +2943,7 @@
   {
    "id": "g29m18",
    "group": "tripleS",
+   "gen": 6,
    "name": "郭妍知",
    "stage": "YeonJi",
    "img": "thumbs/g29m18.webp",
@@ -2588,6 +2953,7 @@
   {
    "id": "g29m19",
    "group": "tripleS",
+   "gen": 6,
    "name": "金拏炅",
    "stage": "NaKyoung",
    "img": "thumbs/g29m19.webp",
@@ -2597,6 +2963,7 @@
   {
    "id": "g29m20",
    "group": "tripleS",
+   "gen": 6,
    "name": "金琉然",
    "stage": "YooYeon",
    "img": "thumbs/g29m20.webp",
@@ -2606,6 +2973,7 @@
   {
    "id": "g29m21",
    "group": "tripleS",
+   "gen": 6,
    "name": "金秀珉",
    "stage": "SooMin",
    "img": "thumbs/g29m21.webp",
@@ -2615,6 +2983,7 @@
   {
    "id": "g29m22",
    "group": "tripleS",
+   "gen": 6,
    "name": "金采嬿",
    "stage": "ChaeYeon",
    "img": "thumbs/g29m22.webp",
@@ -2624,6 +2993,7 @@
   {
    "id": "g29m23",
    "group": "tripleS",
+   "gen": 6,
    "name": "金采湲",
    "stage": "ChaeWon",
    "img": "thumbs/g29m23.webp",
@@ -2633,6 +3003,7 @@
   {
    "id": "g29m24",
    "group": "tripleS",
+   "gen": 6,
    "name": "高丽真友",
    "stage": "Mayu",
    "img": "thumbs/g29m24.webp",
@@ -2642,6 +3013,7 @@
   {
    "id": "g30m01",
    "group": "TWICE",
+   "gen": 4,
    "name": "俞定延",
    "stage": "Jeongyeon",
    "img": "thumbs/g30m01.webp",
@@ -2651,6 +3023,7 @@
   {
    "id": "g30m02",
    "group": "TWICE",
+   "gen": 4,
    "name": "凑崎纱夏",
    "stage": "Sana",
    "img": "thumbs/g30m02.webp",
@@ -2660,6 +3033,7 @@
   {
    "id": "g30m03",
    "group": "TWICE",
+   "gen": 4,
    "name": "名井南",
    "stage": "Mina",
    "img": "thumbs/g30m03.webp",
@@ -2669,6 +3043,7 @@
   {
    "id": "g30m04",
    "group": "TWICE",
+   "gen": 4,
    "name": "周子瑜",
    "stage": "Tzuyu",
    "img": "thumbs/g30m04.webp",
@@ -2678,6 +3053,7 @@
   {
    "id": "g30m05",
    "group": "TWICE",
+   "gen": 4,
    "name": "孙彩瑛",
    "stage": "Chaeyoung",
    "img": "thumbs/g30m05.webp",
@@ -2687,6 +3063,7 @@
   {
    "id": "g30m06",
    "group": "TWICE",
+   "gen": 4,
    "name": "平井桃",
    "stage": "Momo",
    "img": "thumbs/g30m06.webp",
@@ -2696,6 +3073,7 @@
   {
    "id": "g30m07",
    "group": "TWICE",
+   "gen": 4,
    "name": "朴志效",
    "stage": "Jihyo",
    "img": "thumbs/g30m07.webp",
@@ -2705,6 +3083,7 @@
   {
    "id": "g30m08",
    "group": "TWICE",
+   "gen": 4,
    "name": "林娜琏",
    "stage": "Nayeon",
    "img": "thumbs/g30m08.webp",
@@ -2714,6 +3093,7 @@
   {
    "id": "g30m09",
    "group": "TWICE",
+   "gen": 4,
    "name": "金多贤",
    "stage": "Dahyun",
    "img": "thumbs/g30m09.webp",
@@ -2723,6 +3103,7 @@
   {
    "id": "mafe873d9",
    "group": "Weeekly",
+   "gen": 5,
    "name": "朴昭垠",
    "stage": "Soeun",
    "img": "thumbs/mafe873d9.webp",
@@ -2732,6 +3113,7 @@
   {
    "id": "mf88ed8ca",
    "group": "Weeekly",
+   "gen": 5,
    "name": "李受珍",
    "stage": "Soojin",
    "img": "thumbs/mf88ed8ca.webp",
@@ -2741,6 +3123,7 @@
   {
    "id": "md546ad44",
    "group": "Weeekly",
+   "gen": 5,
    "name": "李在希",
    "stage": "Jaehee",
    "img": "thumbs/md546ad44.webp",
@@ -2750,6 +3133,7 @@
   {
    "id": "m2c947f2b",
    "group": "Weeekly",
+   "gen": 5,
    "name": "申智允",
    "stage": "Jiyoon",
    "img": "thumbs/m2c947f2b.webp",
@@ -2759,6 +3143,7 @@
   {
    "id": "me3f65591",
    "group": "Weeekly",
+   "gen": 5,
    "name": "赵慧洹",
    "stage": "Zoa",
    "img": "thumbs/me3f65591.webp",
@@ -2768,6 +3153,7 @@
   {
    "id": "mc45ce1b0",
    "group": "Weeekly",
+   "gen": 5,
    "name": "金智敏",
    "stage": "Monday",
    "img": "thumbs/mc45ce1b0.webp",
@@ -2777,6 +3163,7 @@
   {
    "id": "m442788d2",
    "group": "Weeekly",
+   "gen": 5,
    "name": "韩智效",
    "stage": "Jihan",
    "img": "thumbs/m442788d2.webp",
@@ -2786,6 +3173,7 @@
   {
    "id": "m01c9178f",
    "group": "WJSN",
+   "gen": 4,
    "name": "任多荣",
    "stage": "Dayoung",
    "img": "thumbs/m01c9178f.webp",
@@ -2795,6 +3183,7 @@
   {
    "id": "m6af9b373",
    "group": "WJSN",
+   "gen": 4,
    "name": "俞延静",
    "stage": "Yeonjung",
    "img": "thumbs/m6af9b373.webp",
@@ -2804,6 +3193,7 @@
   {
    "id": "ma46be60f",
    "group": "WJSN",
+   "gen": 4,
    "name": "南多愿",
    "stage": "Dawon",
    "img": "thumbs/ma46be60f.webp",
@@ -2813,6 +3203,7 @@
   {
    "id": "m577c2876",
    "group": "WJSN",
+   "gen": 4,
    "name": "吴宣仪",
    "stage": "Xuanyi",
    "img": "thumbs/m577c2876.webp",
@@ -2822,6 +3213,7 @@
   {
    "id": "mc80d97ea",
    "group": "WJSN",
+   "gen": 4,
    "name": "孙周延",
    "stage": "Eunseo",
    "img": "thumbs/mc80d97ea.webp",
@@ -2831,6 +3223,7 @@
   {
    "id": "m3cd39957",
    "group": "WJSN",
+   "gen": 4,
    "name": "孟美岐",
    "stage": "Meiqi",
    "img": "thumbs/m3cd39957.webp",
@@ -2840,6 +3233,7 @@
   {
    "id": "m64350ebd",
    "group": "WJSN",
+   "gen": 4,
    "name": "朴秀斌",
    "stage": "Soobin",
    "img": "thumbs/m64350ebd.webp",
@@ -2849,6 +3243,7 @@
   {
    "id": "m0fb36f5b",
    "group": "WJSN",
+   "gen": 4,
    "name": "李真淑",
    "stage": "Yeoreum",
    "img": "thumbs/m0fb36f5b.webp",
@@ -2858,6 +3253,7 @@
   {
    "id": "m01b1a929",
    "group": "WJSN",
+   "gen": 4,
    "name": "李露朵",
    "stage": "Luda",
    "img": "thumbs/m01b1a929.webp",
@@ -2867,6 +3263,7 @@
   {
    "id": "m1d9e22da",
    "group": "WJSN",
+   "gen": 4,
    "name": "秋昭贞",
    "stage": "EXY",
    "img": "thumbs/m1d9e22da.webp",
@@ -2876,6 +3273,7 @@
   {
    "id": "m68c1298c",
    "group": "WJSN",
+   "gen": 4,
    "name": "程潇",
    "stage": "Chengxiao",
    "img": "thumbs/m68c1298c.webp",
@@ -2885,6 +3283,7 @@
   {
    "id": "mac31dcc5",
    "group": "WJSN",
+   "gen": 4,
    "name": "金炫廷",
    "stage": "Seola",
    "img": "thumbs/mac31dcc5.webp",
@@ -2894,6 +3293,7 @@
   {
    "id": "m2d0a4474",
    "group": "WJSN",
+   "gen": 4,
    "name": "金知妍",
    "stage": "Bona",
    "img": "thumbs/m2d0a4474.webp",
@@ -2903,6 +3303,7 @@
   {
    "id": "g31m01",
    "group": "Wonder Girls",
+   "gen": 2,
    "name": "朴誉恩",
    "stage": "Yeeun",
    "img": "thumbs/g31m01.webp",
@@ -2912,6 +3313,7 @@
   {
    "id": "g31m02",
    "group": "Wonder Girls",
+   "gen": 2,
    "name": "李宣美",
    "stage": "Sunmi",
    "img": "thumbs/g31m02.webp",
@@ -2921,6 +3323,7 @@
   {
    "id": "g31m03",
    "group": "Wonder Girls",
+   "gen": 2,
    "name": "禹惠林",
    "stage": "Hyerim",
    "img": "thumbs/g31m03.webp",
@@ -2930,6 +3333,7 @@
   {
    "id": "g31m04",
    "group": "Wonder Girls",
+   "gen": 2,
    "name": "金婑斌",
    "stage": "Yubin",
    "img": "thumbs/g31m04.webp",

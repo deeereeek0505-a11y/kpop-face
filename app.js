@@ -24,6 +24,12 @@
   const BY_ID = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
   const BY_GROUP = {};
   MEMBERS.forEach(m => (BY_GROUP[m.group] = BY_GROUP[m.group] || []).push(m));
+  // 代际：GENS 来自 build_data.py 的代际表（[{gen, groups}]，顺序即页面顺序，团名按表内顺序）；
+  // GEN_NAME 只管显示文案；BY_GEN 由成员的 gen 字段数出来，用于算每代人数与掌握度
+  const GENS = DATA.gens;
+  const GEN_NAME = ['', '一代', '二代', '三代', '四代', '五代', '六代'];
+  const BY_GEN = {};
+  MEMBERS.forEach(m => (BY_GEN[m.gen] = BY_GEN[m.gen] || []).push(m));
 
   // ---------- 状态 ----------
   let S = loadState();
@@ -185,27 +191,64 @@
   }
 
   // =========================================================
-  //  练习：选择范围
+  //  练习：选择范围（按代多选）
   // =========================================================
+  //  范围 = 勾选的代际数组，'all' = 全部成员。两种都落成一个成员池（session.pool），
+  //  出题和选项只认池子，不关心池子是怎么来的。上次勾的代际存在 S.gens（本机级，不随玩家切换）。
+  function lastGens() {
+    const g = Array.isArray(S.gens) ? S.gens.filter(n => BY_GEN[n]) : [];
+    return g.length ? g : GENS.map(x => x.gen);        // 没存过（或存的代已不存在）→ 默认全选
+  }
+  // 范围 → 成员池
+  function poolOf(scope) {
+    return scope === 'all' ? MEMBERS : MEMBERS.filter(m => scope.includes(m.gen));
+  }
   function viewPracticeSetup() {
-    const pd = PD();
-    const chips = GROUPS.map(g => {
-      const ms = BY_GROUP[g];
-      const done = ms.filter(m => lvOf(m.id) === 3).length;
-      return `<button class="chip" data-group="${esc(g)}">${esc(g)} <small>${done}/${ms.length}</small></button>`;
-    }).join('');
+    const sel = new Set(lastGens());
     return `
-      <h2 class="title-lg">练哪一组？</h2>
-      <p class="sub" style="margin-bottom:14px">不熟的成员会更多出现，答错会立刻看到对比。随时可以退出。</p>
-      <div class="card">
-        <div class="chips">
-          <button class="chip all" data-group="__all__">全部混练 <small>${MEMBERS.length} 人</small></button>
-          ${chips}
-        </div>
-      </div>`;
+      <h2 class="title-lg">练哪几代？</h2>
+      <p class="sub" style="margin-bottom:12px">点一下勾选一代，可以多选；不熟的成员会更常出现。</p>
+      <div class="gen-toolbar"><span class="sub" id="genSummary"></span><button class="gen-toggle" id="genAll">全选</button></div>
+      <div class="gen-list">
+        ${GENS.map(({ gen, groups }) => {
+          const ms = BY_GEN[gen] || [];
+          const done = ms.filter(m => lvOf(m.id) === 3).length;
+          const on = sel.has(gen);
+          return `<button class="gen-card ${on ? 'on' : ''}" data-gen="${gen}" aria-pressed="${on}">
+            <span class="gen-check">✓</span>
+            <div class="gen-head"><span class="gen-name">${GEN_NAME[gen]}</span><span class="gen-count">${groups.length} 团 · ${ms.length} 人 · 已掌握 ${done}</span></div>
+            <div class="gen-groups">${groups.map(esc).join('&nbsp;· ')}</div>
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="gen-start"><button class="btn primary" id="btnStartPractice">开始练习</button></div>`;
   }
   function bindPracticeSetup() {
-    $$('[data-group]').forEach(b => b.onclick = () => startPractice(b.dataset.group === '__all__' ? 'all' : b.dataset.group));
+    const sel = new Set(lastGens());
+    const btn = $('#btnStartPractice');
+    const refresh = () => {
+      $$('.gen-card').forEach(c => { const on = sel.has(+c.dataset.gen); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+      const all = sel.size === GENS.length;
+      $('#genAll').textContent = all ? '清空' : '全选';
+      $('#genSummary').textContent = all ? `全部 ${GENS.length} 代` : `已选 ${sel.size} / ${GENS.length} 代`;
+      btn.disabled = !sel.size;
+      const pool = poolOf([...sel]);
+      btn.textContent = sel.size ? `开始练习 · ${new Set(pool.map(m => m.group)).size} 团 ${pool.length} 人` : '先勾选至少一代';
+    };
+    $$('.gen-card').forEach(c => c.onclick = () => { const g = +c.dataset.gen; if (sel.has(g)) sel.delete(g); else sel.add(g); vibrate(10); refresh(); });
+    $('#genAll').onclick = () => {                       // 全选 ↔ 清空：已全选就清空，否则全选
+      const all = sel.size === GENS.length;
+      sel.clear();
+      if (!all) GENS.forEach(x => sel.add(x.gen));
+      refresh();
+    };
+    btn.onclick = () => {
+      if (!sel.size) return;
+      const gens = [...sel].sort((a, b) => a - b);
+      S.gens = gens; save();                             // 记住这次的选择，下次进来自动恢复
+      startPractice(gens);
+    };
+    refresh();
   }
 
   // ---------- 练习流程：出题 → 作答 → 翻页 ----------
@@ -213,29 +256,29 @@
   //  answerPractice ：判对错、加锁、给反馈，然后安排翻页
   //  视图函数 viewQuiz 只负责画页面，不出题、不跳转
   function startPractice(scope) {
-    session = { scope, count: 0, correct: 0, recent: [], current: null, answered: false, nextTimer: null };
+    session = { pool: poolOf(scope), count: 0, correct: 0, recent: [], current: null, answered: false, nextTimer: null };
     advancePractice();
   }
   function advancePractice() {
     const m = pickPracticeMember();
-    session.current = { m, options: buildOptions(m, session.scope) };
+    session.current = { m, options: buildOptions(m, session.pool) };
     session.answered = false;
     go('quiz');
   }
 
   // ---------- 出题 ----------
-  function buildOptions(member, scope) {
-    const sameG = shuffle(MEMBERS.filter(x => x.group === member.group && x.id !== member.id));
-    const others = shuffle(MEMBERS.filter(x => x.group !== member.group));
-    const nSame = scope === 'all' ? Math.min(2, sameG.length) : 3;
-    const dis = sameG.slice(0, nSame);
+  // 4 个选项全部来自本次练习的成员池：2 个同团 + 1 个别团；池里同团不够 2 人（如 3 人团）就用池里别团的补
+  function buildOptions(member, pool) {
+    const sameG = shuffle(pool.filter(x => x.group === member.group && x.id !== member.id));
+    const others = shuffle(pool.filter(x => x.group !== member.group));
+    const dis = sameG.slice(0, 2);
     while (dis.length < 3 && others.length) dis.push(others.pop());
     return shuffle([member, ...dis.slice(0, 3)]);
   }
 
   // 按掌握度加权抽人：越不熟越常出现；已掌握的当天不再出现；刚出过的降低权重
   function pickPracticeMember() {
-    const pool = session.scope === 'all' ? MEMBERS : BY_GROUP[session.scope];
+    const pool = session.pool;
     const pd = PD();
     const today = dayKey();
     let cands = pool.filter(m => { const p = pd.progress[m.id]; return !(p && p.l === 3 && p.d === today); });
@@ -393,7 +436,7 @@
   function advanceRank() {
     const m = sample(MEMBERS.filter(x => !rank.used[x.id]), 1)[0];
     rank.used[m.id] = 1;
-    rank.current = { m, options: buildOptions(m, 'all'), start: performance.now() };
+    rank.current = { m, options: buildOptions(m, MEMBERS), start: performance.now() };   // 排位固定全部成员混出
     rank.answered = false;
     go('rankQuiz');
     startTimer();
@@ -720,7 +763,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3.4 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.5 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
