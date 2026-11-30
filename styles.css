@@ -164,7 +164,7 @@ img { display: block; }
 .polaroid .stk-heart { position: absolute; right: -14px; bottom: 40px; width: 34px; height: 34px; transform: rotate(12deg); }
 .polaroid .stk-heart path { fill: var(--pink); }
 .polaroid .stk-bow { position: absolute; left: -16px; top: 36px; width: 40px; height: 40px; }
-.polaroid .stk-bow path { fill: var(--lav); }
+.polaroid .stk-bow ellipse { fill: var(--lav); }
 .home-hero { padding: 10px 0 20px; }
 
 /* 答题 */
