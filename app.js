@@ -12,10 +12,6 @@
   const RANK_URL = 'https://deeereeek0505-a11y.github.io/kpop-face/';
   const LV = ['新', '学习中', '熟悉', '已掌握'];
   const LV_WEIGHT = [10, 5, 2, 0.5];
-  const GREETINGS = [
-    '今天也要认脸哦♡', '来认几张新面孔吧', '又见面啦，练一组？',
-    '脸盲治愈中心营业中', '今天谁是谁呢？', '认脸小达人上线！',
-  ];
 
   // ---------- 数据 ----------
   const DATA = window.MEMBERS_DATA;
@@ -92,7 +88,6 @@
     trophy: '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3M9 20h6M10 16h4v4h-4z"/></svg>',
     chart: '<svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-5"/></svg>',
     book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>',
-    heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.6 4.5 6.2 4.5c2.1 0 3.6 1.1 4.4 2.6.2.3.9.3 1.1 0 .8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 7.3C19.5 16.4 12 21 12 21z"/></svg>',
     note: '<svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
   };
   const HEART_PATH = 'M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.6 4.5 6.2 4.5c2.1 0 3.6 1.1 4.4 2.6.2.3.9.3 1.1 0 .8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 7.3C19.5 16.4 12 21 12 21z';
@@ -165,7 +160,6 @@
     if (view === 'quiz' || view === 'rankQuiz') { tb.innerHTML = ''; return; }
     const p = curPlayer();
     tb.innerHTML = `
-      <div class="brand">${ICONS.heart.replace('<svg', '<svg class="bh"')} 认脸</div>
       <div class="top-right">
         ${musicBtnHtml()}
         <button class="player-chip" id="playerChip"><span class="ava">${esc(p.name.slice(0, 1))}</span>${esc(p.name)}<span class="caret">▾</span></button>
@@ -188,6 +182,7 @@
     if (view !== 'quiz' && view !== 'rankQuiz') leaveQuiz();   // 离开答题页：停倒计时、取消还没执行的翻页
     hideMusicHint();                                            // 换页就收起音乐提示气泡（首页会在 bindHome 里重新安排）
     currentView = view;
+    document.body.classList.toggle('home-view', view === 'home');                       // 首页有独立的视觉节奏，不影响其他视图
     document.body.classList.toggle('in-quiz', view === 'quiz' || view === 'rankQuiz');   // 答题页用一屏固定布局（见 styles.css）
     renderTopbar(view);
     renderTabbar(view === 'practiceSetup' ? 'practice' : view);
@@ -227,22 +222,31 @@
     const best = pd.ranks.length ? Math.max(...pd.ranks.map(r => r.score)) : null;
     const today = pickToday();
     return `
-      <div class="greet">${GREETINGS[Math.floor(Math.random() * GREETINGS.length)]}</div>
-      <div class="greet-sub">已掌握 <b class="heart-txt">${mastered}</b> / ${total} 位成员${best != null ? ` · 最高分 <b class="heart-txt">${best}</b>` : ''}</div>
-
-      <div class="home-hero" id="todayCard">
-        <div class="polaroid">
-          <svg class="stk-bow" viewBox="0 0 40 24"><ellipse cx="11" cy="12" rx="10" ry="7" transform="rotate(-22 11 12)"/><ellipse cx="29" cy="12" rx="10" ry="7" transform="rotate(22 29 12)"/><circle cx="20" cy="12" r="4.5" fill="#fff"/></svg>
-          <img class="ph" src="${today.img}" alt="">
-          <svg class="stk-heart" viewBox="0 0 24 24"><path d="${HEART_PATH}"/></svg>
-          <div class="cap">今日推荐<small>${esc(today.group)} · 点击开始练习</small></div>
+      <section class="home-intro" aria-labelledby="homeGreeting">
+        <div class="greet" id="homeGreeting"><span>ㅋㅋ</span>认到这种程度<br>真的不是天才吗</div>
+        <div class="greet-sub">
+          <span class="mastered-pill"><i aria-hidden="true"></i><span>已掌握 <b>${mastered}</b> / ${total} 位成员</span></span>
+          ${best != null ? `<span class="best-pill">最高分 <b>${best}</b></span>` : ''}
         </div>
+      </section>
+
+      <div class="home-hero">
+        <button class="today-card" id="todayCard" type="button" aria-label="${esc(fullName(today))}（${esc(today.group)}），开始练习">
+          <span class="today-head"><span class="today-title">今日正缘</span><span class="today-star" aria-hidden="true">✦</span></span>
+          <span class="today-photo"><img class="ph" src="${today.img}" alt="${esc(fullName(today))}（${esc(today.group)}）"></span>
+          <span class="today-info">
+            <span class="today-name">${esc(displayName(today))}</span>
+            <span class="today-meta">${esc(subText(today))}</span>
+          </span>
+        </button>
       </div>
 
-      <div class="stack">
-        <button class="btn primary" id="btnPractice"><span class="ico">✏️</span>练习认脸</button>
-        <button class="btn lav" id="btnRank"><span class="ico">🏆</span>排位赛 · 20 题</button>
-        <button class="btn mint" id="btnStats"><span class="ico">📊</span>我的战绩</button>
+      <div class="home-actions">
+        <button class="btn primary home-main" id="btnPractice"><span class="ico" aria-hidden="true">${ICONS.pencil}</span><span>练习认脸</span><span class="home-arrow" aria-hidden="true">↗</span></button>
+        <div class="home-action-row">
+          <button class="btn lav" id="btnRank"><span class="ico" aria-hidden="true">${ICONS.trophy}</span><span>排位赛 · 20 题</span></button>
+          <button class="btn mint" id="btnStats"><span class="ico" aria-hidden="true">${ICONS.chart}</span><span>我的战绩</span></button>
+        </div>
       </div>`;
   }
   function pickToday() {
@@ -827,7 +831,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3.6 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.7 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
