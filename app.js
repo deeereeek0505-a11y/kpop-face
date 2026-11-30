@@ -328,38 +328,49 @@
   //  answerPractice ：判对错、加锁、给反馈，然后安排翻页
   //  视图函数 viewQuiz 只负责画页面，不出题、不跳转
   function startPractice(scope) {
-    session = { pool: poolOf(scope), count: 0, correct: 0, recent: [], current: null, answered: false, nextTimer: null };
+    session = { pool: poolOf(scope), count: 0, correct: 0, recent: [], shown: {}, current: null, answered: false, nextTimer: null };
     advancePractice();
   }
   function advancePractice() {
     const m = pickPracticeMember();
-    session.current = { m, options: buildOptions(m, session.pool) };
+    const options = pickOptions(m, session.pool, session.shown);
+    options.forEach(o => { session.shown[o.id] = 1; });   // 记下本轮当过选项的人，后续干扰项优先避开
+    session.current = { m, options };
     session.answered = false;
     go('quiz');
   }
 
   // ---------- 出题 ----------
-  // 4 个选项全部来自本次练习的成员池：2 个同团 + 1 个别团；池里同团不够 2 人（如 3 人团）就用池里别团的补
-  function buildOptions(member, pool) {
-    const sameG = shuffle(pool.filter(x => x.group === member.group && x.id !== member.id));
-    const others = shuffle(pool.filter(x => x.group !== member.group));
-    const dis = sameG.slice(0, 2);
-    while (dis.length < 3 && others.length) dis.push(others.pop());
-    return shuffle([member, ...dis.slice(0, 3)]);
+  // 一道题 = 4 个来自 4 个不同团的成员。正确答案所在团只出现一次，所以「看团名排除法」永远不成立，必须真认脸。
+  // 干扰项按三级优先级挑，前一级凑不齐才退到下一级（任何池子都一定能出题）：
+  //   ① 4 个不同的团（硬性）→ ② 优先与正确答案同代 → ③ 优先本局还没当过选项的人（名字不刷屏）
+  // used：本局「已当过选项」的成员 id 集合（由练习 / 排位各自维护）
+  function pickOptions(member, pool, used) {
+    const byGroup = {};
+    pool.forEach(x => { if (x.group !== member.group) (byGroup[x.group] = byGroup[x.group] || []).push(x); });
+    // 每个团先挑一个「最该出场」的候选：本局没出过的优先，同代的优先，剩下随机
+    const rank = x => (used[x.id] ? 1 : 0) * 2 + (x.gen !== member.gen ? 1 : 0);
+    const groupPick = Object.values(byGroup).map(ms => ms.slice().sort((a, b) => rank(a) - rank(b) || Math.random() - .5)[0]);
+    // 团的出场顺序：同代且没出过的团优先，其余随机
+    const chosen = groupPick.sort((a, b) => rank(a) - rank(b) || Math.random() - .5).slice(0, 3);
+    // 极端小池子（池里只有 1～2 个团）：不同团凑不齐 3 个时，用本团其他成员补位
+    const fill = shuffle(pool.filter(x => x.id !== member.id && !chosen.includes(x)));
+    while (chosen.length < 3 && fill.length) chosen.push(fill.pop());
+    return shuffle([member, ...chosen]);
   }
 
-  // 按掌握度加权抽人：越不熟越常出现；已掌握的当天不再出现；刚出过的降低权重
+  // 练习出题：按掌握度加权（越不熟越常出）；已掌握的当天不再出；最近 12 题出过的人不再出（硬规则），
+  // 池里人人都出过一遍后才解除限制（小池子兜底）
   function pickPracticeMember() {
     const pool = session.pool;
     const pd = PD();
     const today = dayKey();
     let cands = pool.filter(m => { const p = pd.progress[m.id]; return !(p && p.l === 3 && p.d === today); });
     if (!cands.length) cands = pool.slice();
-    const m = weightedPick(cands, x => {
-      let w = LV_WEIGHT[lvOf(x.id)];
-      if (session.recent.slice(-6).includes(x.id)) w *= 0.12;
-      return w;
-    });
+    const recent = new Set(session.recent.slice(-12));
+    const fresh = cands.filter(m => !recent.has(m.id));
+    if (fresh.length) cands = fresh;
+    const m = weightedPick(cands, x => LV_WEIGHT[lvOf(x.id)]);
     session.recent.push(m.id);
     return m;
   }
@@ -499,14 +510,16 @@
   //  answerRank ：判对错、加锁、算分、给反馈，然后安排翻页
   //  next       ：题数 +1；满 RANK_TOTAL 题结算，否则再出题
   function startRank() {
-    rank = { i: 0, score: 0, correct: 0, streak: 0, maxStreak: 0, answers: [], used: {}, t0: Date.now(),
+    rank = { i: 0, score: 0, correct: 0, streak: 0, maxStreak: 0, answers: [], used: {}, shown: {}, t0: Date.now(),
              current: null, answered: false, timer: null, nextTimer: null, result: null, prevBest: null };
     advanceRank();
   }
   function advanceRank() {
     const m = sample(MEMBERS.filter(x => !rank.used[x.id]), 1)[0];
     rank.used[m.id] = 1;
-    rank.current = { m, options: buildOptions(m, MEMBERS), start: performance.now() };   // 排位固定全部成员混出
+    const options = pickOptions(m, MEMBERS, rank.shown);   // 排位固定全部成员混出；4 个选项来自 4 个不同的团
+    options.forEach(o => { rank.shown[o.id] = 1; });     // 记下本局当过选项的人，后续题目的干扰项优先避开
+    rank.current = { m, options, start: performance.now() };
     rank.answered = false;
     go('rankQuiz');
     startTimer();
@@ -831,7 +844,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3.7 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.8 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
