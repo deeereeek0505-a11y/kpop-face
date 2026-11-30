@@ -192,14 +192,36 @@ img { display: block; }
 .timer.warn .tp { stroke: var(--bad); }
 .timer .tn { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--ink); }
 
-/* 答题相框（不倾斜，节省空间） */
-.quiz-photo {
-  background: #fff; padding: 10px 10px 12px; border-radius: 16px;
-  box-shadow: 0 14px 30px rgba(74,59,82,.14); position: relative; margin: 0 auto 16px; max-width: 340px;
+/* 答题页布局：整页固定一屏、不滚动。
+   顶栏与导航栏都隐藏，#view 变成纵向弹性容器：
+   顶部信息(固定) → 照片(吃掉剩余高度，120~460px 之间伸缩) → 选项(固定，贴底) */
+body.in-quiz #topbar { display: none; }
+body.in-quiz #shell { height: 100dvh; min-height: 0; padding-bottom: var(--safe-b); }
+body.in-quiz #view {
+  display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+  padding-top: calc(8px + env(safe-area-inset-top, 0px)); padding-bottom: 10px;
+  overflow-y: auto;                 /* 极矮屏（横屏等）兜底：允许内部滚动，不裁掉按钮 */
 }
-.quiz-photo img { width: 100%; aspect-ratio: 1/1; max-height: min(42vh, 340px); object-fit: cover; object-position: 50% 20%; border-radius: 10px; background: var(--pink-soft); }
-.quiz-photo::before { content: ""; position: absolute; left: 50%; top: -8px; width: 70px; height: 18px; margin-left: -35px; background: rgba(255,233,168,.85); border-radius: 3px; }
-.quiz-photo.q-group img { aspect-ratio: 4/5; max-height: min(38vh, 340px); }
+body.in-quiz .quiz-top, body.in-quiz .rank-hud { flex: none; }
+body.in-quiz .opts { flex: none; margin-top: auto; }   /* 选项贴底，单手够得着 */
+@media (max-height: 700px) {
+  body.in-quiz .opts { gap: 8px; }
+  body.in-quiz .opt { min-height: 52px; }
+  body.in-quiz .quiz-top { margin-bottom: 6px; }
+}
+
+/* 答题相框：高度由上面的弹性布局决定，照片用 object-fit: cover 填满 */
+.quiz-photo {
+  position: relative; flex: 1 1 0; min-height: 120px; max-height: 460px;
+  width: 100%; max-width: 420px; margin: 0 auto 10px;
+  background: #fff; padding: 10px 10px 12px; border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(74,59,82,.14);
+}
+.quiz-photo img {
+  position: absolute; left: 10px; top: 10px; width: calc(100% - 20px); height: calc(100% - 22px);
+  object-fit: cover; object-position: 50% 20%; border-radius: 10px; background: var(--pink-soft);
+}
+.quiz-photo::before { content: ""; position: absolute; left: 50%; top: -8px; width: 70px; height: 18px; margin-left: -35px; background: rgba(255,233,168,.85); border-radius: 3px; z-index: 1; }
 
 /* 选项 */
 .opts { display: grid; gap: 10px; }
@@ -223,14 +245,23 @@ img { display: block; }
 .opt.lock { pointer-events: none; }
 @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
-/* 答错对比面板 */
-.compare {
-  margin-top: 12px; background: #fff; border: 3px solid #fff; border-radius: 22px; padding: 12px;
-  box-shadow: var(--shadow); animation: pop .25s ease;
+/* 答错对比面板：从底部弹出的卡片，盖在页面上，不把答题内容往下推 */
+#feedback:empty { display: none; }
+.sheet-bg { position: fixed; inset: 0; background: rgba(74,59,82,.35); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); z-index: 55; animation: fade .2s; }
+.compare-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto;
+  width: min(100%, 480px); max-height: 76dvh; overflow-y: auto;
+  background: linear-gradient(160deg, #fff, #FFF6FA);
+  border-radius: 28px 28px 0 0; padding: 16px 18px calc(14px + var(--safe-b));
+  z-index: 60; box-shadow: 0 -10px 40px rgba(240,106,155,.18);
+  animation: sheetUp .28s cubic-bezier(.2,.8,.2,1);
 }
+@keyframes sheetUp { from { transform: translateY(60px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+.compare-sheet::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 999px; background: #EFE3EC; margin: 0 auto 12px; }
+.compare { margin-top: 0; background: transparent; border: 0; border-radius: 0; padding: 0; box-shadow: none; animation: pop .25s ease; }
 .compare .cw { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .compare .pc { text-align: center; }
-.compare .pc img { width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 3px solid #F1DCE6; }
+.compare .pc img { width: 100%; aspect-ratio: 1/1; max-height: 26dvh; object-fit: cover; object-position: 50% 20%; border-radius: 14px; border: 3px solid #F1DCE6; }
 .compare .pc.good img { border-color: var(--ok); }
 .compare .pc.bad img { border-color: var(--bad); }
 .compare .pc .lb { font-size: 12px; font-weight: 800; margin: 6px 0 2px; }
@@ -240,7 +271,8 @@ img { display: block; }
 .compare .pc .nm small { display: block; color: var(--ink-2); font-weight: 600; font-size: 12px; }
 .hook { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--cream-soft); font-size: 14px; }
 .hook b { color: #B47912; }
-.hook .edit { color: var(--pink-deep); font-weight: 800; font-size: 13px; cursor: pointer; margin-left: 6px; }
+.hook .edit { color: var(--pink-deep); font-weight: 800; font-size: 13px; cursor: pointer; margin-left: 6px; white-space: nowrap; }
+.compare-sheet .btn { margin-top: 12px; }
 @keyframes pop { from { transform: scale(.92); opacity: 0 } to { transform: scale(1); opacity: 1 } }
 
 /* 爱心飘出 */

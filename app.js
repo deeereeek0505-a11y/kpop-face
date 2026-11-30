@@ -115,6 +115,7 @@
   function go(view) {
     if (view !== 'quiz' && view !== 'rankQuiz') leaveQuiz();   // 离开答题页：停倒计时、取消还没执行的翻页
     currentView = view;
+    document.body.classList.toggle('in-quiz', view === 'quiz' || view === 'rankQuiz');   // 答题页用一屏固定布局（见 styles.css）
     renderTopbar(view);
     renderTabbar(view === 'practiceSetup' ? 'practice' : view);
     const v = $('#view');
@@ -256,7 +257,7 @@
         <div class="progress-txt">已练 <b>${session.count}</b> · 答对 <b>${session.correct}</b></div>
         <div style="width:40px"></div>
       </div>
-      <div class="quiz-photo ${session.scope === 'all' ? '' : 'q-group'}"><img src="${m.img}" alt=""></div>
+      <div class="quiz-photo"><img src="${m.img}" alt=""></div>
       <div class="opts" id="opts">
         ${options.map(o => `<button class="opt" data-id="${o.id}"><span>${esc(o.stage)}</span>${o.stage !== o.name ? `<span class="st">${esc(o.name)}</span>` : ''}</button>`).join('')}
       </div>
@@ -307,15 +308,17 @@
         ${showHook ? `<div class="hook">💡 <b>记忆提示</b>：${hook ? esc(hook) : '还没有，写一句帮她做个记号吧'}<span class="edit" data-hook="${correct.id}">${hook ? '修改' : '写一句'}</span></div>` : ''}
       </div>`;
   }
-  // 在 #feedback 里显示答错对比面板。
+  // 在 #feedback 里显示答错对比面板：从底部弹出的卡片（.compare-sheet）+ 半透明遮罩（.sheet-bg），
+  // 盖在答题内容之上，不会把页面撑长。
   //   onNext ：翻页动作
   //   autoMs：>0 表示到时自动翻页（点面板任意处可提前），不传则显示「继续」按钮
   //   owner ：当前会话对象，延时器记在 owner.nextTimer 上，离开答题页时统一取消
   //   防重复翻页只靠本地 done 标记 + 会话的 answered 标记，不在 DOM 上挂状态
   function showCompare(html, member, owner, onNext, autoMs) {
     const wrap = $('#feedback');
-    wrap.innerHTML = html;
-    const ed = $('[data-hook]', wrap);
+    wrap.innerHTML = `<div class="sheet-bg"></div><div class="compare-sheet">${html}</div>`;
+    const sheet = $('.compare-sheet', wrap);
+    const ed = $('[data-hook]', sheet);
     if (ed) ed.onclick = e => { e.stopPropagation(); openHookModal(member); };
     let done = false;
     const goNext = () => {
@@ -329,8 +332,8 @@
       wrap.onclick = goNext;
     } else {
       const btn = document.createElement('button');
-      btn.className = 'btn primary'; btn.style.marginTop = '12px'; btn.textContent = '继续 →';
-      wrap.appendChild(btn); btn.onclick = goNext;
+      btn.className = 'btn primary'; btn.textContent = '继续 →';
+      sheet.appendChild(btn); btn.onclick = goNext;
     }
   }
   // 延时翻页（答对后停留一下再换题）。计时器挂在会话上，离开答题页时由 leaveQuiz 取消
@@ -717,7 +720,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3.1 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.2 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
