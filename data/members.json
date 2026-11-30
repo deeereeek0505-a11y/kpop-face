@@ -1,40 +1,142 @@
 {
  "version": 1,
- "generatedAt": "2026-11-30 17:50",
+ "generatedAt": "2026-11-30 20:15",
  "groups": [
+  "2NE1",
+  "4Minute",
   "A2O LITE",
   "aespa",
+  "After School",
+  "AOA",
   "Apink",
+  "Baby V.O.X",
   "BABYMONSTER",
   "BESTie",
   "BLACKPINK",
+  "Brown Eyed Girls",
+  "Chakra",
+  "EVERGLOW",
   "EXID",
   "f(x)",
+  "Fin.K.L",
   "fromis_9",
   "GFRIEND",
+  "Girl's Day",
   "Girls' Generation",
   "Hearts2Hearts",
   "i-dle",
   "ILLIT",
   "ITZY",
   "IVE",
+  "izna",
+  "KARA",
   "KATSEYE",
   "Kep1er",
   "KiiiKiii",
+  "KISS OF LIFE",
   "LE SSERAFIM",
+  "LOONA",
   "MAMAMOO",
   "MEOVV",
   "miss A",
+  "MOMOLAND",
   "NewJeans",
   "NMIXX",
+  "Oh My Girl",
   "Red Velvet",
+  "RESCENE",
+  "S.E.S",
+  "SISTAR",
   "STAYC",
   "T-ARA",
   "tripleS",
   "TWICE",
+  "Weeekly",
+  "WJSN",
   "Wonder Girls"
  ],
  "members": [
+  {
+   "id": "me0834267",
+   "group": "2NE1",
+   "name": "孔敏智",
+   "stage": "Minzy",
+   "img": "thumbs/me0834267.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m2e1683b7",
+   "group": "2NE1",
+   "name": "朴山多拉",
+   "stage": "Dara",
+   "img": "thumbs/m2e1683b7.webp",
+   "w": 427,
+   "h": 640
+  },
+  {
+   "id": "m768f34b0",
+   "group": "2NE1",
+   "name": "朴春",
+   "stage": "Bom",
+   "img": "thumbs/m768f34b0.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m9fa97c09",
+   "group": "2NE1",
+   "name": "李彩琳",
+   "stage": "CL",
+   "img": "thumbs/m9fa97c09.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m48c7ec0b",
+   "group": "4Minute",
+   "name": "南智贤",
+   "stage": "Jihyun",
+   "img": "thumbs/m48c7ec0b.webp",
+   "w": 533,
+   "h": 640
+  },
+  {
+   "id": "mc5a969f6",
+   "group": "4Minute",
+   "name": "权昭贤",
+   "stage": "Sohyun",
+   "img": "thumbs/mc5a969f6.webp",
+   "w": 512,
+   "h": 640
+  },
+  {
+   "id": "m7316c0ce",
+   "group": "4Minute",
+   "name": "田祉润",
+   "stage": "Jiyoon",
+   "img": "thumbs/m7316c0ce.webp",
+   "w": 512,
+   "h": 640
+  },
+  {
+   "id": "m7758c20a",
+   "group": "4Minute",
+   "name": "许嘉允",
+   "stage": "Gayoon",
+   "img": "thumbs/m7758c20a.webp",
+   "w": 528,
+   "h": 640
+  },
+  {
+   "id": "md1a28a1b",
+   "group": "4Minute",
+   "name": "金泫雅",
+   "stage": "Hyuna",
+   "img": "thumbs/md1a28a1b.webp",
+   "w": 640,
+   "h": 640
+  },
   {
    "id": "g01m01",
    "group": "A2O LITE",
@@ -153,6 +255,168 @@
    "h": 640
   },
   {
+   "id": "m8a9a9715",
+   "group": "After School",
+   "name": "吴艺琳",
+   "stage": "Raina",
+   "img": "thumbs/m8a9a9715.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mc672bf3a",
+   "group": "After School",
+   "name": "朴嘉熙",
+   "stage": "Kahi",
+   "img": "thumbs/mc672bf3a.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "me6ae1d6b",
+   "group": "After School",
+   "name": "朴秀英",
+   "stage": "Lizzy",
+   "img": "thumbs/me6ae1d6b.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m1a6db29e",
+   "group": "After School",
+   "name": "李佳恩",
+   "stage": "Kaeun",
+   "img": "thumbs/m1a6db29e.webp",
+   "w": 622,
+   "h": 640
+  },
+  {
+   "id": "mf929d232",
+   "group": "After School",
+   "name": "李珠妍",
+   "stage": "Jooyeon",
+   "img": "thumbs/mf929d232.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m73ec0d50",
+   "group": "After School",
+   "name": "林珍娜",
+   "stage": "Nana",
+   "img": "thumbs/m73ec0d50.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "ma30c3379",
+   "group": "After School",
+   "name": "诺依英",
+   "stage": "E-Young",
+   "img": "thumbs/ma30c3379.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m2035cb5f",
+   "group": "After School",
+   "name": "贝卡",
+   "stage": "Bekah",
+   "img": "thumbs/m2035cb5f.webp",
+   "w": 630,
+   "h": 640
+  },
+  {
+   "id": "m4cb55bda",
+   "group": "After School",
+   "name": "金宥真",
+   "stage": "Uee",
+   "img": "thumbs/m4cb55bda.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m77aa72ff",
+   "group": "After School",
+   "name": "金正雅",
+   "stage": "Jungah",
+   "img": "thumbs/m77aa72ff.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m1735febf",
+   "group": "AOA",
+   "name": "徐有庆",
+   "stage": "Youkyung",
+   "img": "thumbs/m1735febf.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "md4fa7416",
+   "group": "AOA",
+   "name": "徐酉奈",
+   "stage": "Yuna",
+   "img": "thumbs/md4fa7416.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "md66b7bdc",
+   "group": "AOA",
+   "name": "朴草娥",
+   "stage": "Choa",
+   "img": "thumbs/md66b7bdc.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "ma2f70835",
+   "group": "AOA",
+   "name": "权珉阿",
+   "stage": "Mina",
+   "img": "thumbs/ma2f70835.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m2670574f",
+   "group": "AOA",
+   "name": "林澯美",
+   "stage": "Chanmi",
+   "img": "thumbs/m2670574f.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m51299840",
+   "group": "AOA",
+   "name": "申惠晶",
+   "stage": "Hyejeong",
+   "img": "thumbs/m51299840.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m7d25ed61",
+   "group": "AOA",
+   "name": "申智珉",
+   "stage": "Jimin",
+   "img": "thumbs/m7d25ed61.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m0547cb52",
+   "group": "AOA",
+   "name": "金雪炫",
+   "stage": "Seolhyun",
+   "img": "thumbs/m0547cb52.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
    "id": "g03m01",
    "group": "Apink",
    "name": "吴夏荣",
@@ -194,6 +458,51 @@
    "name": "金南珠",
    "stage": "Namjoo",
    "img": "thumbs/g03m05.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m7a811d05",
+   "group": "Baby V.O.X",
+   "name": "尹恩惠",
+   "stage": "Eunhye",
+   "img": "thumbs/m7a811d05.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3d46e7ee",
+   "group": "Baby V.O.X",
+   "name": "李姬珍",
+   "stage": "Heejin",
+   "img": "thumbs/m3d46e7ee.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mcbced912",
+   "group": "Baby V.O.X",
+   "name": "沈恩珍",
+   "stage": "Eunjin",
+   "img": "thumbs/mcbced912.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m7741771a",
+   "group": "Baby V.O.X",
+   "name": "简美妍",
+   "stage": "Miyoun",
+   "img": "thumbs/m7741771a.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m821c128f",
+   "group": "Baby V.O.X",
+   "name": "金琦芝",
+   "stage": "E-Z",
+   "img": "thumbs/m821c128f.webp",
    "w": 640,
    "h": 640
   },
@@ -333,6 +642,141 @@
    "h": 508
   },
   {
+   "id": "md81d3bb7",
+   "group": "Brown Eyed Girls",
+   "name": "孙佳仁",
+   "stage": "Gain",
+   "img": "thumbs/md81d3bb7.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mc29b01d2",
+   "group": "Brown Eyed Girls",
+   "name": "朴孝珍",
+   "stage": "Narsha",
+   "img": "thumbs/mc29b01d2.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mce07abde",
+   "group": "Brown Eyed Girls",
+   "name": "赵美惠",
+   "stage": "Miryo",
+   "img": "thumbs/mce07abde.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3eaa821b",
+   "group": "Brown Eyed Girls",
+   "name": "金孝珍",
+   "stage": "JeA",
+   "img": "thumbs/m3eaa821b.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m23cd7af4",
+   "group": "Chakra",
+   "name": "宝娜",
+   "stage": "Bona",
+   "img": "thumbs/m23cd7af4.webp",
+   "w": 630,
+   "h": 640
+  },
+  {
+   "id": "m2fa50233",
+   "group": "Chakra",
+   "name": "李妮",
+   "stage": "Eani",
+   "img": "thumbs/m2fa50233.webp",
+   "w": 576,
+   "h": 640
+  },
+  {
+   "id": "m3187daef",
+   "group": "Chakra",
+   "name": "李恩",
+   "stage": "Eun",
+   "img": "thumbs/m3187daef.webp",
+   "w": 640,
+   "h": 598
+  },
+  {
+   "id": "mb604ada7",
+   "group": "Chakra",
+   "name": "皇甫惠贞",
+   "stage": "Hwangbo",
+   "img": "thumbs/mb604ada7.webp",
+   "w": 639,
+   "h": 640
+  },
+  {
+   "id": "mf216f837",
+   "group": "Chakra",
+   "name": "郑丽媛",
+   "stage": "Ryeowon",
+   "img": "thumbs/mf216f837.webp",
+   "w": 536,
+   "h": 640
+  },
+  {
+   "id": "m07d57c92",
+   "group": "EVERGLOW",
+   "name": "曹世林",
+   "stage": "Onda",
+   "img": "thumbs/m07d57c92.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m64e20f94",
+   "group": "EVERGLOW",
+   "name": "朴智媛",
+   "stage": "E:U",
+   "img": "thumbs/m64e20f94.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m671d4b98",
+   "group": "EVERGLOW",
+   "name": "王怡人",
+   "stage": "Yiren",
+   "img": "thumbs/m671d4b98.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m82b07abe",
+   "group": "EVERGLOW",
+   "name": "许庾琳",
+   "stage": "Aisha",
+   "img": "thumbs/m82b07abe.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m50a19eff",
+   "group": "EVERGLOW",
+   "name": "金施贤",
+   "stage": "Sihyeon",
+   "img": "thumbs/m50a19eff.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "me5b8e2fe",
+   "group": "EVERGLOW",
+   "name": "韩恩智",
+   "stage": "Mia",
+   "img": "thumbs/me5b8e2fe.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
    "id": "g07m01",
    "group": "EXID",
    "name": "安喜延",
@@ -410,6 +854,42 @@
    "name": "郑秀晶",
    "stage": "Krystal",
    "img": "thumbs/g08m04.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m12a4f8c1",
+   "group": "Fin.K.L",
+   "name": "成宥利",
+   "stage": "Yuri",
+   "img": "thumbs/m12a4f8c1.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m973aa11d",
+   "group": "Fin.K.L",
+   "name": "李孝利",
+   "stage": "Hyori",
+   "img": "thumbs/m973aa11d.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mb418d0cb",
+   "group": "Fin.K.L",
+   "name": "李真",
+   "stage": "Jin",
+   "img": "thumbs/mb418d0cb.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m99482994",
+   "group": "Fin.K.L",
+   "name": "玉珠贤",
+   "stage": "Joohyun",
+   "img": "thumbs/m99482994.webp",
    "w": 640,
    "h": 640
   },
@@ -510,6 +990,42 @@
    "stage": "SinB",
    "img": "thumbs/g10m06.webp",
    "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mf46f6499",
+   "group": "Girl's Day",
+   "name": "方敏雅",
+   "stage": "Minah",
+   "img": "thumbs/mf46f6499.webp",
+   "w": 521,
+   "h": 640
+  },
+  {
+   "id": "m88b96862",
+   "group": "Girl's Day",
+   "name": "朴素珍",
+   "stage": "Sojin",
+   "img": "thumbs/m88b96862.webp",
+   "w": 553,
+   "h": 640
+  },
+  {
+   "id": "m7fd21fcd",
+   "group": "Girl's Day",
+   "name": "李惠利",
+   "stage": "Hyeri",
+   "img": "thumbs/m7fd21fcd.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m49cee67e",
+   "group": "Girl's Day",
+   "name": "金亚荣",
+   "stage": "Yura",
+   "img": "thumbs/m49cee67e.webp",
+   "w": 573,
    "h": 640
   },
   {
@@ -846,6 +1362,123 @@
    "h": 640
   },
   {
+   "id": "m09ca4cf5",
+   "group": "izna",
+   "name": "奈良井瑚瑚",
+   "stage": "Koko",
+   "img": "thumbs/m09ca4cf5.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m7fcf3b03",
+   "group": "izna",
+   "name": "富冈茉衣",
+   "stage": "Mai",
+   "img": "thumbs/m7fcf3b03.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m8fc3236d",
+   "group": "izna",
+   "name": "尹智允",
+   "stage": "Jiyoon",
+   "img": "thumbs/m8fc3236d.webp",
+   "w": 638,
+   "h": 640
+  },
+  {
+   "id": "mc59c0217",
+   "group": "izna",
+   "name": "崔庭银",
+   "stage": "Jungeun",
+   "img": "thumbs/mc59c0217.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mfce1d790",
+   "group": "izna",
+   "name": "方智玟",
+   "stage": "Jeemin",
+   "img": "thumbs/mfce1d790.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m7d8d09f3",
+   "group": "izna",
+   "name": "柳莎朗",
+   "stage": "Sarang",
+   "img": "thumbs/m7d8d09f3.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "me6b407d5",
+   "group": "izna",
+   "name": "郑世菲",
+   "stage": "Saebi",
+   "img": "thumbs/me6b407d5.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m699a0213",
+   "group": "KARA",
+   "name": "具荷拉",
+   "stage": "Hara",
+   "img": "thumbs/m699a0213.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m1d0db49c",
+   "group": "KARA",
+   "name": "姜智英",
+   "stage": "Jiyoung",
+   "img": "thumbs/m1d0db49c.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mcc34e17a",
+   "group": "KARA",
+   "name": "朴奎利",
+   "stage": "Gyuri",
+   "img": "thumbs/mcc34e17a.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m69d58dab",
+   "group": "KARA",
+   "name": "许英智",
+   "stage": "Youngji",
+   "img": "thumbs/m69d58dab.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m9e1ef0d6",
+   "group": "KARA",
+   "name": "郑妮可",
+   "stage": "Nicole",
+   "img": "thumbs/m9e1ef0d6.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mf742d454",
+   "group": "KARA",
+   "name": "韩胜妍",
+   "stage": "Seungyeon",
+   "img": "thumbs/mf742d454.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
    "id": "g17m01",
    "group": "KATSEYE",
    "name": "Daniela",
@@ -999,6 +1632,42 @@
    "h": 640
   },
   {
+   "id": "mc74f8c3a",
+   "group": "KISS OF LIFE",
+   "name": "Natty",
+   "stage": "Natty",
+   "img": "thumbs/mc74f8c3a.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "ma4bd47e5",
+   "group": "KISS OF LIFE",
+   "name": "元天空",
+   "stage": "Haneul",
+   "img": "thumbs/ma4bd47e5.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m5d9531ad",
+   "group": "KISS OF LIFE",
+   "name": "沈惠媛",
+   "stage": "Belle",
+   "img": "thumbs/m5d9531ad.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "me8c9cc87",
+   "group": "KISS OF LIFE",
+   "name": "韩茱莉",
+   "stage": "Julie",
+   "img": "thumbs/me8c9cc87.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
    "id": "g20m01",
    "group": "LE SSERAFIM",
    "name": "中村一叶",
@@ -1040,6 +1709,114 @@
    "name": "金采源",
    "stage": "Chaewon",
    "img": "thumbs/g20m05.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m4f7b8fb0",
+   "group": "LOONA",
+   "name": "孙慧舟",
+   "stage": "Olivia Hye",
+   "img": "thumbs/m4f7b8fb0.webp",
+   "w": 640,
+   "h": 575
+  },
+  {
+   "id": "mb30f12db",
+   "group": "LOONA",
+   "name": "崔冧",
+   "stage": "Choerry",
+   "img": "thumbs/mb30f12db.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "md4bad33f",
+   "group": "LOONA",
+   "name": "朴彩媛",
+   "stage": "GoWon",
+   "img": "thumbs/md4bad33f.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m8ea5f3c9",
+   "group": "LOONA",
+   "name": "林汝真",
+   "stage": "YeoJin",
+   "img": "thumbs/m8ea5f3c9.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mb94e14fb",
+   "group": "LOONA",
+   "name": "河秀映",
+   "stage": "Yves",
+   "img": "thumbs/mb94e14fb.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m719f95e2",
+   "group": "LOONA",
+   "name": "田姬振",
+   "stage": "HeeJin",
+   "img": "thumbs/m719f95e2.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mb48e1a79",
+   "group": "LOONA",
+   "name": "赵夏涩",
+   "stage": "HaSeul",
+   "img": "thumbs/mb48e1a79.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3b68efc4",
+   "group": "LOONA",
+   "name": "郑真率",
+   "stage": "JinSoul",
+   "img": "thumbs/m3b68efc4.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "me5c2412c",
+   "group": "LOONA",
+   "name": "金定恩",
+   "stage": "KimLip",
+   "img": "thumbs/me5c2412c.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m2a0006cd",
+   "group": "LOONA",
+   "name": "金智雨",
+   "stage": "Chuu",
+   "img": "thumbs/m2a0006cd.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mf14e57a6",
+   "group": "LOONA",
+   "name": "金贤真",
+   "stage": "HyunJin",
+   "img": "thumbs/mf14e57a6.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m46b4b723",
+   "group": "LOONA",
+   "name": "黄珈熙",
+   "stage": "ViVi",
+   "img": "thumbs/m46b4b723.webp",
    "w": 640,
    "h": 640
   },
@@ -1161,6 +1938,87 @@
    "h": 640
   },
   {
+   "id": "m4a8bad2c",
+   "group": "MOMOLAND",
+   "name": "成智筵",
+   "stage": "Jane",
+   "img": "thumbs/m4a8bad2c.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m9d582d94",
+   "group": "MOMOLAND",
+   "name": "李周湲",
+   "stage": "JooE",
+   "img": "thumbs/m9d582d94.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m8b9a3a31",
+   "group": "MOMOLAND",
+   "name": "李多斌",
+   "stage": "Yeonwoo",
+   "img": "thumbs/m8b9a3a31.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m264a3856",
+   "group": "MOMOLAND",
+   "name": "李娥仁",
+   "stage": "Ahin",
+   "img": "thumbs/m264a3856.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mfda5a0ca",
+   "group": "MOMOLAND",
+   "name": "李慧彬",
+   "stage": "Hyebin",
+   "img": "thumbs/mfda5a0ca.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m2d36a610",
+   "group": "MOMOLAND",
+   "name": "李承利",
+   "stage": "Nancy",
+   "img": "thumbs/m2d36a610.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m51a85157",
+   "group": "MOMOLAND",
+   "name": "柳贞安",
+   "stage": "Daisy",
+   "img": "thumbs/m51a85157.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m96797bd5",
+   "group": "MOMOLAND",
+   "name": "金娜允",
+   "stage": "Nayun",
+   "img": "thumbs/m96797bd5.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m85c21f80",
+   "group": "MOMOLAND",
+   "name": "金泰河",
+   "stage": "Taeha",
+   "img": "thumbs/m85c21f80.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
    "id": "g24m01",
    "group": "NewJeans",
    "name": "姜谐潾",
@@ -1251,6 +2109,78 @@
    "h": 640
   },
   {
+   "id": "me3c9a419",
+   "group": "Oh My Girl",
+   "name": "刘是我",
+   "stage": "YooA",
+   "img": "thumbs/me3c9a419.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m7ab22cda",
+   "group": "Oh My Girl",
+   "name": "崔乂园",
+   "stage": "Arin",
+   "img": "thumbs/m7ab22cda.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mcfe80132",
+   "group": "Oh My Girl",
+   "name": "崔孝定",
+   "stage": "Hyojung",
+   "img": "thumbs/mcfe80132.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m07a0e103",
+   "group": "Oh My Girl",
+   "name": "玄胜熙",
+   "stage": "Seunghee",
+   "img": "thumbs/m07a0e103.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m073df87e",
+   "group": "Oh My Girl",
+   "name": "申惠真",
+   "stage": "JinE",
+   "img": "thumbs/m073df87e.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m41aa02d5",
+   "group": "Oh My Girl",
+   "name": "裴有彬",
+   "stage": "Binnie",
+   "img": "thumbs/m41aa02d5.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m58506873",
+   "group": "Oh My Girl",
+   "name": "金祉呼",
+   "stage": "Jiho",
+   "img": "thumbs/m58506873.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m99f60616",
+   "group": "Oh My Girl",
+   "name": "金美贤",
+   "stage": "Mimi",
+   "img": "thumbs/m99f60616.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
    "id": "g26m01",
    "group": "Red Velvet",
    "name": "孙承完",
@@ -1293,6 +2223,114 @@
    "stage": "Yeri",
    "img": "thumbs/g26m05.webp",
    "w": 610,
+   "h": 640
+  },
+  {
+   "id": "mf6ff0215",
+   "group": "RESCENE",
+   "name": "伊藤南美",
+   "stage": "Minami",
+   "img": "thumbs/mf6ff0215.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3c76f57c",
+   "group": "RESCENE",
+   "name": "李睿彬",
+   "stage": "May",
+   "img": "thumbs/m3c76f57c.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mf187b771",
+   "group": "RESCENE",
+   "name": "郑元伊",
+   "stage": "Woni",
+   "img": "thumbs/mf187b771.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3181ff39",
+   "group": "RESCENE",
+   "name": "金柯咏",
+   "stage": "Zena",
+   "img": "thumbs/m3181ff39.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3a3b8145",
+   "group": "RESCENE",
+   "name": "陈京誾",
+   "stage": "Liv",
+   "img": "thumbs/m3a3b8145.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3fdbbb28",
+   "group": "S.E.S",
+   "name": "刘秀英",
+   "stage": "Shoo",
+   "img": "thumbs/m3fdbbb28.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m96f361e9",
+   "group": "S.E.S",
+   "name": "崔盛希",
+   "stage": "Bada",
+   "img": "thumbs/m96f361e9.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mef415573",
+   "group": "S.E.S",
+   "name": "金柳真",
+   "stage": "Eugene",
+   "img": "thumbs/mef415573.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m907c446b",
+   "group": "SISTAR",
+   "name": "姜智贤",
+   "stage": "Soyou",
+   "img": "thumbs/m907c446b.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m77862233",
+   "group": "SISTAR",
+   "name": "尹宝拉",
+   "stage": "Bora",
+   "img": "thumbs/m77862233.webp",
+   "w": 512,
+   "h": 640
+  },
+  {
+   "id": "m0b085535",
+   "group": "SISTAR",
+   "name": "金多顺",
+   "stage": "Dasom",
+   "img": "thumbs/m0b085535.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m13c9d39a",
+   "group": "SISTAR",
+   "name": "金孝静",
+   "stage": "Hyolyn",
+   "img": "thumbs/m13c9d39a.webp",
+   "w": 640,
    "h": 640
   },
   {
@@ -1679,6 +2717,186 @@
    "name": "金多贤",
    "stage": "Dahyun",
    "img": "thumbs/g30m09.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mafe873d9",
+   "group": "Weeekly",
+   "name": "朴昭垠",
+   "stage": "Soeun",
+   "img": "thumbs/mafe873d9.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mf88ed8ca",
+   "group": "Weeekly",
+   "name": "李受珍",
+   "stage": "Soojin",
+   "img": "thumbs/mf88ed8ca.webp",
+   "w": 300,
+   "h": 450
+  },
+  {
+   "id": "md546ad44",
+   "group": "Weeekly",
+   "name": "李在希",
+   "stage": "Jaehee",
+   "img": "thumbs/md546ad44.webp",
+   "w": 383,
+   "h": 640
+  },
+  {
+   "id": "m2c947f2b",
+   "group": "Weeekly",
+   "name": "申智允",
+   "stage": "Jiyoon",
+   "img": "thumbs/m2c947f2b.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "me3f65591",
+   "group": "Weeekly",
+   "name": "赵慧洹",
+   "stage": "Zoa",
+   "img": "thumbs/me3f65591.webp",
+   "w": 397,
+   "h": 640
+  },
+  {
+   "id": "mc45ce1b0",
+   "group": "Weeekly",
+   "name": "金智敏",
+   "stage": "Monday",
+   "img": "thumbs/mc45ce1b0.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m442788d2",
+   "group": "Weeekly",
+   "name": "韩智效",
+   "stage": "Jihan",
+   "img": "thumbs/m442788d2.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m01c9178f",
+   "group": "WJSN",
+   "name": "任多荣",
+   "stage": "Dayoung",
+   "img": "thumbs/m01c9178f.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m6af9b373",
+   "group": "WJSN",
+   "name": "俞延静",
+   "stage": "Yeonjung",
+   "img": "thumbs/m6af9b373.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "ma46be60f",
+   "group": "WJSN",
+   "name": "南多愿",
+   "stage": "Dawon",
+   "img": "thumbs/ma46be60f.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m577c2876",
+   "group": "WJSN",
+   "name": "吴宣仪",
+   "stage": "Xuanyi",
+   "img": "thumbs/m577c2876.webp",
+   "w": 466,
+   "h": 640
+  },
+  {
+   "id": "mc80d97ea",
+   "group": "WJSN",
+   "name": "孙周延",
+   "stage": "Eunseo",
+   "img": "thumbs/mc80d97ea.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m3cd39957",
+   "group": "WJSN",
+   "name": "孟美岐",
+   "stage": "Meiqi",
+   "img": "thumbs/m3cd39957.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m64350ebd",
+   "group": "WJSN",
+   "name": "朴秀斌",
+   "stage": "Soobin",
+   "img": "thumbs/m64350ebd.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m0fb36f5b",
+   "group": "WJSN",
+   "name": "李真淑",
+   "stage": "Yeoreum",
+   "img": "thumbs/m0fb36f5b.webp",
+   "w": 640,
+   "h": 634
+  },
+  {
+   "id": "m01b1a929",
+   "group": "WJSN",
+   "name": "李露朵",
+   "stage": "Luda",
+   "img": "thumbs/m01b1a929.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m1d9e22da",
+   "group": "WJSN",
+   "name": "秋昭贞",
+   "stage": "EXY",
+   "img": "thumbs/m1d9e22da.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m68c1298c",
+   "group": "WJSN",
+   "name": "程潇",
+   "stage": "Chengxiao",
+   "img": "thumbs/m68c1298c.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "mac31dcc5",
+   "group": "WJSN",
+   "name": "金炫廷",
+   "stage": "Seola",
+   "img": "thumbs/mac31dcc5.webp",
+   "w": 640,
+   "h": 640
+  },
+  {
+   "id": "m2d0a4474",
+   "group": "WJSN",
+   "name": "金知妍",
+   "stage": "Bona",
+   "img": "thumbs/m2d0a4474.webp",
    "w": 640,
    "h": 640
   },

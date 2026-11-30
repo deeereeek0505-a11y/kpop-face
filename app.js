@@ -558,7 +558,7 @@
   }
 
   function openReviewModal(rec) {
-    const wrongs = rec.answers.filter(a => !a.ok).map(a => BY_ID[a.id]);
+    const wrongs = rec.answers.filter(a => !a.ok).map(a => BY_ID[a.id]).filter(Boolean);
     openModal(`
       <h3>这局认错的人</h3>
       <div class="group-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
@@ -681,7 +681,7 @@
     const avgAcc = ranks.length ? Math.round(ranks.reduce((a, r) => a + r.correct / r.total, 0) / ranks.length * 100) : null;
     // 各团正确率
     const gstat = {};
-    ranks.forEach(r => r.answers.forEach(a => { const g = BY_ID[a.id].group; gstat[g] = gstat[g] || [0, 0]; gstat[g][1]++; if (a.ok) gstat[g][0]++; }));
+    ranks.forEach(r => r.answers.forEach(a => { const g = BY_ID[a.id] && BY_ID[a.id].group; if (!g) return; gstat[g] = gstat[g] || [0, 0]; gstat[g][1]++; if (a.ok) gstat[g][0]++; }));
     const glist = Object.entries(gstat).map(([g, [ok, n]]) => ({ g, pct: Math.round(ok / n * 100), n })).sort((a, b) => a.pct - b.pct);
     // 本机排行
     const board = S.players.map(p => { const rr = (S.data[p.id] || {}).ranks || []; return { id: p.id, name: p.name, best: rr.length ? Math.max(...rr.map(x => x.score)) : null, n: rr.length }; })
@@ -720,7 +720,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3.2 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.4 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
