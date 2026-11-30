@@ -112,7 +112,8 @@
     });
   }
 
-  function go(view, params) {
+  function go(view) {
+    if (view !== 'quiz' && view !== 'rankQuiz') leaveQuiz();   // 离开答题页：停倒计时、取消还没执行的翻页
     currentView = view;
     renderTopbar(view);
     renderTabbar(view === 'practiceSetup' ? 'practice' : view);
@@ -121,13 +122,25 @@
     switch (view) {
       case 'home': v.innerHTML = viewHome(); bindHome(); break;
       case 'practiceSetup': v.innerHTML = viewPracticeSetup(); bindPracticeSetup(); break;
-      case 'quiz': v.innerHTML = viewQuiz(); bindQuiz(); break;
+      case 'quiz':
+        if (!session || !session.current) return go('home');    // 没有进行中的练习就不该停在这页
+        v.innerHTML = viewQuiz(); bindQuiz(); break;
       case 'rank': v.innerHTML = viewRankStart(); bindRankStart(); break;
-      case 'rankQuiz': v.innerHTML = viewRankQuiz(); bindRankQuiz(); break;
-      case 'rankResult': v.innerHTML = viewRankResult(); bindRankResult(); break;
+      case 'rankQuiz':
+        if (!rank || !rank.current) return go('rank');
+        v.innerHTML = viewRankQuiz(); bindRankQuiz(); break;
+      case 'rankResult':
+        if (!rank || !rank.result) return go('rank');
+        v.innerHTML = viewRankResult(); bindRankResult(); break;
       case 'stats': v.innerHTML = viewStats(); bindStats(); break;
       case 'dex': v.innerHTML = viewDex(); bindDex(); break;
     }
+  }
+  // 答题页之外的地方一律视为「离开」：倒计时停掉、答对/答错后尚未执行的翻页取消
+  function leaveQuiz() {
+    if (session && session.nextTimer) { clearTimeout(session.nextTimer); session.nextTimer = null; }
+    stopTimer();
+    if (rank && rank.nextTimer) { clearTimeout(rank.nextTimer); rank.nextTimer = null; }
   }
 
   // =========================================================
@@ -194,8 +207,18 @@
     $$('[data-group]').forEach(b => b.onclick = () => startPractice(b.dataset.group === '__all__' ? 'all' : b.dataset.group));
   }
 
+  // ---------- 练习流程：出题 → 作答 → 翻页 ----------
+  //  advancePractice：抽一道新题、解锁、画页面（「换题」只在这里发生）
+  //  answerPractice ：判对错、加锁、给反馈，然后安排翻页
+  //  视图函数 viewQuiz 只负责画页面，不出题、不跳转
   function startPractice(scope) {
-    session = { scope, count: 0, correct: 0, recent: [], current: null, locked: false };
+    session = { scope, count: 0, correct: 0, recent: [], current: null, answered: false, nextTimer: null };
+    advancePractice();
+  }
+  function advancePractice() {
+    const m = pickPracticeMember();
+    session.current = { m, options: buildOptions(m, session.scope) };
+    session.answered = false;
     go('quiz');
   }
 
@@ -209,26 +232,23 @@
     return shuffle([member, ...dis.slice(0, 3)]);
   }
 
-  function nextPracticeQuestion() {
+  // 按掌握度加权抽人：越不熟越常出现；已掌握的当天不再出现；刚出过的降低权重
+  function pickPracticeMember() {
     const pool = session.scope === 'all' ? MEMBERS : BY_GROUP[session.scope];
     const pd = PD();
     const today = dayKey();
     let cands = pool.filter(m => { const p = pd.progress[m.id]; return !(p && p.l === 3 && p.d === today); });
     if (!cands.length) cands = pool.slice();
     const m = weightedPick(cands, x => {
-      const l = lvOf(x.id);
-      let w = LV_WEIGHT[l];
+      let w = LV_WEIGHT[lvOf(x.id)];
       if (session.recent.slice(-6).includes(x.id)) w *= 0.12;
       return w;
     });
     session.recent.push(m.id);
-    session.current = { m, options: buildOptions(m, session.scope) };
-    session.locked = false;
+    return m;
   }
 
   function viewQuiz() {
-    if (!session) { go('home'); return ''; }
-    if (!session.current) nextPracticeQuestion();
     const { m, options } = session.current;
     return `
       <div class="quiz-top">
@@ -238,7 +258,7 @@
       </div>
       <div class="quiz-photo ${session.scope === 'all' ? '' : 'q-group'}"><img src="${m.img}" alt=""></div>
       <div class="opts" id="opts">
-        ${options.map((o, i) => `<button class="opt" data-id="${o.id}"><span>${esc(o.stage)}</span>${o.stage !== o.name ? `<span class="st">${esc(o.name)}</span>` : ''}</button>`).join('')}
+        ${options.map(o => `<button class="opt" data-id="${o.id}"><span>${esc(o.stage)}</span>${o.stage !== o.name ? `<span class="st">${esc(o.name)}</span>` : ''}</button>`).join('')}
       </div>
       <div id="feedback"></div>`;
   }
@@ -247,24 +267,23 @@
     $$('#opts .opt').forEach(b => b.onclick = () => answerPractice(b));
   }
   function answerPractice(btn) {
-    if (session.locked) return;
-    session.locked = true;
+    if (!session || session.answered || currentView !== 'quiz') return;
+    session.answered = true;
     const cur = session.current;
     const ok = btn.dataset.id === cur.m.id;
     session.count++;
-    $('.progress-txt').innerHTML = `已练 <b>${session.count}</b> · 答对 <b>${session.correct + (ok ? 1 : 0)}</b>`;
+    if (ok) session.correct++;
+    $('.progress-txt').innerHTML = `已练 <b>${session.count}</b> · 答对 <b>${session.correct}</b>`;
     applyProgress(cur.m.id, ok);
     $$('#opts .opt').forEach(b => { b.classList.add('lock'); if (b.dataset.id === cur.m.id) b.classList.add('correct'); });
     if (ok) {
-      session.correct++;
       vibrate(15);
       spawnHearts();
-      setTimeout(() => { $('#view').innerHTML = viewQuiz(); bindQuiz(); }, 650);
+      later(session, advancePractice, 650);                       // 停留一下再换题
     } else {
       btn.classList.add('wrong');
       vibrate([40, 40, 40]);
-      $('#feedback').innerHTML = comparePanel(cur.m, BY_ID[btn.dataset.id], true);
-      bindCompare(cur.m, () => { $('#view').innerHTML = viewQuiz(); bindQuiz(); }, 0);
+      showCompare(comparePanel(cur.m, BY_ID[btn.dataset.id], true), cur.m, session, advancePractice);
     }
   }
   function applyProgress(id, ok) {
@@ -288,20 +307,35 @@
         ${showHook ? `<div class="hook">💡 <b>记忆提示</b>：${hook ? esc(hook) : '还没有，写一句帮她做个记号吧'}<span class="edit" data-hook="${correct.id}">${hook ? '修改' : '写一句'}</span></div>` : ''}
       </div>`;
   }
-  function bindCompare(member, onNext, autoMs) {
-    const ed = $('[data-hook]');
-    if (ed) ed.onclick = e => { e.stopPropagation(); openHookModal(member); };
-    let timer = null;
+  // 在 #feedback 里显示答错对比面板。
+  //   onNext ：翻页动作
+  //   autoMs：>0 表示到时自动翻页（点面板任意处可提前），不传则显示「继续」按钮
+  //   owner ：当前会话对象，延时器记在 owner.nextTimer 上，离开答题页时统一取消
+  //   防重复翻页只靠本地 done 标记 + 会话的 answered 标记，不在 DOM 上挂状态
+  function showCompare(html, member, owner, onNext, autoMs) {
     const wrap = $('#feedback');
+    wrap.innerHTML = html;
+    const ed = $('[data-hook]', wrap);
+    if (ed) ed.onclick = e => { e.stopPropagation(); openHookModal(member); };
+    let done = false;
+    const goNext = () => {
+      if (done) return;
+      done = true;
+      if (owner.nextTimer) { clearTimeout(owner.nextTimer); owner.nextTimer = null; }
+      onNext();
+    };
     if (autoMs) {
-      timer = setTimeout(next, autoMs);
-      wrap.onclick = next;
+      owner.nextTimer = setTimeout(goNext, autoMs);
+      wrap.onclick = goNext;
     } else {
       const btn = document.createElement('button');
       btn.className = 'btn primary'; btn.style.marginTop = '12px'; btn.textContent = '继续 →';
-      wrap.appendChild(btn); btn.onclick = next;
+      wrap.appendChild(btn); btn.onclick = goNext;
     }
-    function next() { if (wrap._done) return; wrap._done = true; if (timer) clearTimeout(timer); onNext(); }
+  }
+  // 延时翻页（答对后停留一下再换题）。计时器挂在会话上，离开答题页时由 leaveQuiz 取消
+  function later(owner, fn, ms) {
+    owner.nextTimer = setTimeout(() => { owner.nextTimer = null; fn(); }, ms);
   }
 
   function spawnHearts() {
@@ -344,17 +378,22 @@
   }
   function bindRankStart() { $('#btnStart').onclick = startRank; }
 
+  // ---------- 排位赛流程：出题 → 作答 → 翻页 ----------
+  //  advanceRank：抽第 rank.i 题、解锁、画页面、启动倒计时
+  //  answerRank ：判对错、加锁、算分、给反馈，然后安排翻页
+  //  next       ：题数 +1；满 RANK_TOTAL 题结算，否则再出题
   function startRank() {
-    rank = { i: 0, score: 0, correct: 0, streak: 0, maxStreak: 0, answers: [], used: {}, t0: Date.now(), timer: null, locked: false };
-    go('rankQuiz');
+    rank = { i: 0, score: 0, correct: 0, streak: 0, maxStreak: 0, answers: [], used: {}, t0: Date.now(),
+             current: null, answered: false, timer: null, nextTimer: null, result: null, prevBest: null };
+    advanceRank();
   }
-
-  function nextRankQuestion() {
-    const pool = MEMBERS.filter(m => !rank.used[m.id]);
-    const m = sample(pool, 1)[0];
+  function advanceRank() {
+    const m = sample(MEMBERS.filter(x => !rank.used[x.id]), 1)[0];
     rank.used[m.id] = 1;
     rank.current = { m, options: buildOptions(m, 'all'), start: performance.now() };
-    rank.locked = false;
+    rank.answered = false;
+    go('rankQuiz');
+    startTimer();
   }
 
   function heartsHtml() {
@@ -369,8 +408,6 @@
   }
 
   function viewRankQuiz() {
-    if (!rank) { go('rank'); return ''; }
-    if (!rank.current) nextRankQuestion();
     const { m, options } = rank.current;
     return `
       <div class="quiz-top">
@@ -392,28 +429,34 @@
       <div id="feedback"></div>`;
   }
   function bindRankQuiz() {
-    $('#btnQuit').onclick = () => { if (confirm('退出后本局作废，确定吗？')) { stopTimer(); go('rank'); } };
+    $('#btnQuit').onclick = () => { if (confirm('退出后本局作废，确定吗？')) go('rank'); };
     $$('#opts .opt').forEach(b => b.onclick = () => answerRank(b));
+  }
+  // 倒计时：每题从 current.start 起算；离开答题页或作答后由 stopTimer 停掉
+  function startTimer() {
+    stopTimer();
     const C = 2 * Math.PI * 26;
     const tp = $('#tp');
     tp.style.strokeDasharray = C;
     tp.style.strokeDashoffset = 0;
     const start = rank.current.start;
-    rank.timer = setInterval(() => {
+    const tick = () => {
+      if (currentView !== 'rankQuiz') { stopTimer(); return; }
       const left = RANK_TIME - (performance.now() - start);
       const ratio = Math.max(0, left / RANK_TIME);
       tp.style.strokeDashoffset = String(C * (1 - ratio));
-      const sec = Math.max(0, Math.ceil(left / 1000));
-      $('#tn').textContent = sec;
+      $('#tn').textContent = Math.max(0, Math.ceil(left / 1000));
       $('#timer').classList.toggle('warn', left < 3000);
       if (left <= 0) { stopTimer(); answerRank(null); }
-    }, 60);
+    };
+    rank.timer = setInterval(tick, 60);
+    tick();
   }
   function stopTimer() { if (rank && rank.timer) { clearInterval(rank.timer); rank.timer = null; } }
 
   function answerRank(btn) {
-    if (rank.locked) return;
-    rank.locked = true;
+    if (!rank || rank.answered || currentView !== 'rankQuiz') return;
+    rank.answered = true;
     stopTimer();
     const cur = rank.current;
     const ok = !!btn && btn.dataset.id === cur.m.id;
@@ -426,28 +469,29 @@
       applyProgress(cur.m.id, true);
       vibrate(15);
       spawnHearts();
-      if (btn) btn.classList.add('correct');
+      btn.classList.add('correct');
     } else {
       rank.streak = 0;
       applyProgress(cur.m.id, false);
       vibrate([40, 40, 40]);
       if (btn) btn.classList.add('wrong');
       $$('#opts .opt').forEach(b => { if (b.dataset.id === cur.m.id) b.classList.add('correct'); });
-      const chosen = btn ? BY_ID[btn.dataset.id] : null;
-      $('#feedback').innerHTML = chosen ? comparePanel(cur.m, chosen, false) : timeoutPanel(cur.m);
-      bindCompare(cur.m, next, 2200);
     }
     $$('#opts .opt').forEach(b => b.classList.add('lock'));
     rank.answers.push({ id: cur.m.id, ok });
     $('#score').textContent = rank.score;
     $('#streak').textContent = `🔥 连击 ${rank.streak}`;
     $('#streak').classList.toggle('hot', rank.streak >= 3);
-    if (ok) setTimeout(next, 600);
 
-    function next() {
+    const next = () => {
       rank.i++;
       if (rank.i >= RANK_TOTAL) finishRank();
-      else { $('#view').innerHTML = viewRankQuiz(); bindRankQuiz(); }
+      else advanceRank();
+    };
+    if (ok) later(rank, next, 600);
+    else {
+      const chosen = btn ? BY_ID[btn.dataset.id] : null;
+      showCompare(chosen ? comparePanel(cur.m, chosen, false) : timeoutPanel(cur.m), cur.m, rank, next, 2200);
     }
   }
   function timeoutPanel(m) {
@@ -470,7 +514,6 @@
   }
 
   function viewRankResult() {
-    if (!rank || !rank.result) { go('rank'); return ''; }
     const r = rank.result;
     const wrongs = r.answers.filter(a => !a.ok);
     const worstId = modeOf(wrongs.map(a => a.id));
@@ -674,7 +717,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.1 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
@@ -687,6 +730,7 @@
   }
 
   // ---------- 玩家切换 ----------
+  // 练习/排位会话属于切换前的玩家，所以切换、新建、删除玩家后一律回首页，不留在答题页
   function openPlayerModal() {
     openModal(`
       <h3>谁是现在在练？</h3>
@@ -700,7 +744,7 @@
       <p class="sub" style="margin:10px 0 0;font-size:12px">每个玩家有独立的练习进度和战绩</p>`);
     $$('#plList .pl-item').forEach(el => el.onclick = e => {
       if (e.target.dataset.del) return;
-      S.current = el.dataset.p; save(); closeModal(); go(currentView);
+      S.current = el.dataset.p; save(); closeModal(); go('home');
     });
     $$('[data-del]').forEach(el => el.onclick = e => {
       e.stopPropagation();
@@ -708,7 +752,7 @@
       if (!confirm(`删除玩家「${p.name}」及其全部数据？`)) return;
       S.players = S.players.filter(x => x.id !== id); delete S.data[id];
       if (S.current === id) S.current = S.players[0].id;
-      save(); closeModal(); go(currentView);
+      save(); closeModal(); go('home');
     });
     $('#btnNew').onclick = () => {
       const n = $('#newName').value.trim();
@@ -716,7 +760,7 @@
       if (S.players.length >= 5) { toast('最多 5 个玩家'); return; }
       const p = { id: 'p' + Date.now(), name: n, created: Date.now() };
       S.players.push(p); S.current = p.id; S.data[p.id] = { progress: {}, hooks: {}, ranks: [] };
-      save(); closeModal(); go(currentView);
+      save(); closeModal(); go('home');
     };
   }
 
@@ -780,14 +824,14 @@
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 1800);
   }
 
-  // ---------- 启动（支持 #practice / #rank / #stats / #dex 直达） ----------
+  // ---------- 启动（支持 #practice / #rank / #stats / #dex 直达；#quiz / #rankquiz 供调试截图） ----------
   if (location.search.includes('debug')) {
-    window.__app = { go, startPractice, startRank, answerRank, renderShareCanvas, BY_ID, MEMBERS,
+    window.__app = { go, startPractice, startRank, renderShareCanvas, BY_ID, MEMBERS,
       get session() { return session; }, get rank() { return rank; } };
   }
   const entry = { practice: 'practiceSetup', rank: 'rank', stats: 'stats', dex: 'dex', quiz: 'quiz', rankquiz: 'rankQuiz' }[location.hash.replace('#', '')] || 'home';
-  if (entry === 'quiz') startPractice('all');
-  if (entry === 'rankQuiz') startRank();
-  go(entry);
+  if (entry === 'quiz') startPractice('all');          // startPractice / startRank 自己会出题并渲染
+  else if (entry === 'rankQuiz') startRank();
+  else go(entry);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
