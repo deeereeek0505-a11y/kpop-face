@@ -86,6 +86,29 @@ img { display: block; }
 }
 .player-chip .ava { width: 24px; height: 24px; border-radius: 50%; background: var(--pink-soft); color: var(--pink-deep); display: grid; place-items: center; font-size: 12px; }
 .player-chip .caret { color: var(--ink-2); font-size: 11px; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+
+/* 背景音乐开关（顶栏右上角）：关 = 白底灰音符，开 = 粉底白音符并轻轻跳动 */
+.music-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; background: #fff;
+  display: grid; place-items: center; cursor: pointer; color: var(--ink-2); flex: none;
+  box-shadow: 0 4px 14px rgba(240,106,155,.18); transition: background .15s, color .15s, transform .12s;
+}
+.music-btn:active { transform: scale(.94); }
+.music-btn svg { width: 20px; height: 20px; }
+.music-btn svg * { stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.music-btn.on { background: var(--pink); color: #fff; }
+.music-btn.on svg { animation: notePulse 1.2s ease-in-out infinite; }
+@keyframes notePulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.15) } }
+
+/* 首页一次性提示气泡：贴在音符按钮左侧（位置由 app.js 现量，这里的 top/right 只是兜底），箭头指向按钮，不盖住下面任何内容；3 秒后自动消失；点它 = 直接开音乐 */
+.music-hint {
+  position: fixed; right: 68px; top: calc(env(safe-area-inset-top, 0px) + 11px); z-index: 30;
+  background: #fff; color: var(--pink-deep); border: 2px solid var(--pink-soft); border-radius: 14px;
+  padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(240,106,155,.2); animation: pop .25s;
+}
+.music-hint .arw { position: absolute; right: -7px; top: 50%; margin-top: -6px; width: 12px; height: 12px; background: #fff; border: 2px solid var(--pink-soft); border-top: 0; border-left: 0; transform: rotate(-45deg); }
 
 /* 主区域 */
 #view { flex: 1; padding: 8px 18px 20px; }
@@ -226,7 +249,7 @@ body.in-quiz .opts { flex: none; margin-top: auto; }   /* 选项贴底，单手�
 /* 选项 */
 .opts { display: grid; gap: 10px; }
 .opt {
-  display: flex; align-items: center; justify-content: center; gap: 6px;
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; row-gap: 2px;
   min-height: 58px; padding: 10px 14px;
   border: 3px solid #fff; border-radius: 22px;
   font-size: 17px; font-weight: 800; cursor: pointer;
@@ -235,6 +258,7 @@ body.in-quiz .opts { flex: none; margin-top: auto; }   /* 选项贴底，单手�
 }
 .opt:active { transform: scale(.97); }
 .opt .st { color: var(--ink-2); font-weight: 700; font-size: 14px; }
+.opt .grp { color: var(--ink-2); font-weight: 700; font-size: 12px; white-space: nowrap; }
 .opt:nth-child(4n+1) { background: var(--pink-soft); }
 .opt:nth-child(4n+2) { background: var(--mint-soft); }
 .opt:nth-child(4n+3) { background: var(--cream-soft); }

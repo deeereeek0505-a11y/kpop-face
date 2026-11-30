@@ -68,6 +68,13 @@
   const fmtDate = ts => { const d = new Date(ts); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
   const displayName = m => (m.stage && m.stage !== m.name) ? m.stage : m.name;
   const fullName = m => (m.stage && m.stage !== m.name) ? `${m.stage} · ${m.name}` : m.name;
+  // 团名统一用全角括号跟在名字后面；凡是大字显示艺名的地方，小字一律是「中文名（团名）」
+  const groupTag = m => esc(`（${m.group}）`);
+  const subText = m => (m.stage !== m.name ? m.name : '') + `（${m.group}）`;
+  // 4 个选项的统一画法（练习与排位共用）：艺名 + 中文名 + （团名）
+  const optionsHtml = options => options.map(o =>
+    `<button class="opt" data-id="${o.id}"><span>${esc(o.stage)}</span>${o.stage !== o.name ? `<span class="st">${esc(o.name)}</span>` : ''}<span class="grp">${groupTag(o)}</span></button>`
+  ).join('');
   const lvOf = id => { const p = PD().progress[id]; return p ? p.l : 0; };
 
   function weightedPick(cands, weightFn) {
@@ -86,8 +93,63 @@
     chart: '<svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V6M19 20v-5"/></svg>',
     book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>',
     heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.6 4.5 6.2 4.5c2.1 0 3.6 1.1 4.4 2.6.2.3.9.3 1.1 0 .8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+    note: '<svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
   };
   const HEART_PATH = 'M12 21s-7.5-4.6-9.6-9.2C.8 8.2 2.6 4.5 6.2 4.5c2.1 0 3.6 1.1 4.4 2.6.2.3.9.3 1.1 0 .8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 7.3C19.5 16.4 12 21 12 21z';
+
+  // =========================================================
+  //  背景音乐：默认关闭，顶栏右上角开关，贯穿整个应用
+  // =========================================================
+  //  · 浏览器规定「用户没点过屏幕就不许自动出声」，所以开关状态不记忆，每次打开都是关的。
+  //  · 整个应用是单页、切页不刷新，一个循环播放的音频元素就能从头放到尾；音频只创建一次，不跟页面重画。
+  //  · 答题页顶栏隐藏时音乐照常播放，只是暂时点不到开关（退出答题页即可关）。
+  const BGM_SRC = 'audio/bgm.mp3';
+  let bgm = null;            // 第一次点开才创建并加载，不拖慢首屏
+  let musicOn = false;
+  let musicReq = 0;          // 请求序号：快速连点时只认最后一次
+  function setMusic(on) {
+    const req = ++musicReq;
+    if (!on) { if (bgm) bgm.pause(); musicOn = false; syncMusicBtn(); return; }
+    if (!bgm) { bgm = new Audio(BGM_SRC); bgm.loop = true; }
+    bgm.play()
+      .then(() => { if (req !== musicReq) return; musicOn = true; syncMusicBtn(); })
+      .catch(() => { if (req !== musicReq) return; musicOn = false; syncMusicBtn(); toast('没能播放，再点一次试试'); });
+  }
+  // 顶栏里的音符按钮；每次重画顶栏后由 syncMusicBtn 按当前状态上色
+  const musicBtnHtml = () => `<button class="music-btn ${musicOn ? 'on' : ''}" id="musicBtn" aria-pressed="${musicOn}" aria-label="${musicOn ? '关闭背景音乐' : '打开背景音乐'}">${ICONS.note}</button>`;
+  function bindMusicBtn() { const b = $('#musicBtn'); if (b) b.onclick = () => { hideMusicHint(); setMusic(!musicOn); }; }
+  function syncMusicBtn() {
+    const b = $('#musicBtn'); if (!b) return;
+    b.classList.toggle('on', musicOn); b.setAttribute('aria-pressed', musicOn);
+    b.setAttribute('aria-label', musicOn ? '关闭背景音乐' : '打开背景音乐');
+  }
+  // 首页一次性提示（每台设备只提醒一次）：在顶栏一行、音符按钮左侧停 3 秒；点气泡 = 直接开音乐
+  let hintTimer = null;
+  function scheduleMusicHint() {
+    hideMusicHint();
+    hintTimer = setTimeout(() => { hintTimer = null; showMusicHint(); }, 400);   // 等首页画面落定再冒出来
+  }
+  function showMusicHint() {
+    if (S.musicHint || musicOn) return;
+    S.musicHint = true; save();
+    const h = document.createElement('button');
+    h.className = 'music-hint'; h.id = 'musicHint';
+    h.innerHTML = '<span class="arw"></span>♪ 开背景音乐';
+    h.onclick = () => { hideMusicHint(); setMusic(true); };
+    document.body.appendChild(h);
+    // 贴着音符按钮左侧、与它垂直居中（玩家名长短不固定，位置必须现量，不能写死）
+    const b = $('#musicBtn');
+    if (b) {
+      const rb = b.getBoundingClientRect(), rh = h.getBoundingClientRect();
+      h.style.top = (rb.top + rb.height / 2 - rh.height / 2) + 'px';
+      h.style.right = (window.innerWidth - rb.left + 8) + 'px';
+    }
+    hintTimer = setTimeout(hideMusicHint, 3000);
+  }
+  function hideMusicHint() {
+    if (hintTimer) { clearTimeout(hintTimer); hintTimer = null; }
+    $$('.music-hint').forEach(h => h.remove());
+  }
 
   // ---------- 布局：顶栏 + 底部导航 ----------
   const TABS = [
@@ -104,7 +166,11 @@
     const p = curPlayer();
     tb.innerHTML = `
       <div class="brand">${ICONS.heart.replace('<svg', '<svg class="bh"')} 认脸</div>
-      <button class="player-chip" id="playerChip"><span class="ava">${esc(p.name.slice(0, 1))}</span>${esc(p.name)}<span class="caret">▾</span></button>`;
+      <div class="top-right">
+        ${musicBtnHtml()}
+        <button class="player-chip" id="playerChip"><span class="ava">${esc(p.name.slice(0, 1))}</span>${esc(p.name)}<span class="caret">▾</span></button>
+      </div>`;
+    bindMusicBtn();
     $('#playerChip').onclick = openPlayerModal;
   }
 
@@ -120,6 +186,7 @@
 
   function go(view) {
     if (view !== 'quiz' && view !== 'rankQuiz') leaveQuiz();   // 离开答题页：停倒计时、取消还没执行的翻页
+    hideMusicHint();                                            // 换页就收起音乐提示气泡（首页会在 bindHome 里重新安排）
     currentView = view;
     document.body.classList.toggle('in-quiz', view === 'quiz' || view === 'rankQuiz');   // 答题页用一屏固定布局（见 styles.css）
     renderTopbar(view);
@@ -188,6 +255,7 @@
     $('#btnPractice').onclick = () => go('practiceSetup');
     $('#btnRank').onclick = () => go('rank');
     $('#btnStats').onclick = () => go('stats');
+    scheduleMusicHint();
   }
 
   // =========================================================
@@ -301,9 +369,7 @@
         <div style="width:40px"></div>
       </div>
       <div class="quiz-photo"><img src="${m.img}" alt=""></div>
-      <div class="opts" id="opts">
-        ${options.map(o => `<button class="opt" data-id="${o.id}"><span>${esc(o.stage)}</span>${o.stage !== o.name ? `<span class="st">${esc(o.name)}</span>` : ''}</button>`).join('')}
-      </div>
+      <div class="opts" id="opts">${optionsHtml(options)}</div>
       <div id="feedback"></div>`;
   }
   function bindQuiz() {
@@ -345,8 +411,8 @@
     return `
       <div class="compare">
         <div class="cw">
-          <div class="pc bad"><img src="${chosen.img}"><div class="lb">你选的 ✗</div><div class="nm">${esc(chosen.stage)}${chosen.stage !== chosen.name ? `<small>${esc(chosen.name)}</small>` : ''}</div></div>
-          <div class="pc good"><img src="${correct.img}"><div class="lb">正确 ✓</div><div class="nm">${esc(correct.stage)}${correct.stage !== correct.name ? `<small>${esc(correct.name)}</small>` : ''}</div></div>
+          <div class="pc bad"><img src="${chosen.img}"><div class="lb">你选的 ✗</div><div class="nm">${esc(chosen.stage)}<small>${esc(subText(chosen))}</small></div></div>
+          <div class="pc good"><img src="${correct.img}"><div class="lb">正确 ✓</div><div class="nm">${esc(correct.stage)}<small>${esc(subText(correct))}</small></div></div>
         </div>
         ${showHook ? `<div class="hook">💡 <b>记忆提示</b>：${hook ? esc(hook) : '还没有，写一句帮她做个记号吧'}<span class="edit" data-hook="${correct.id}">${hook ? '修改' : '写一句'}</span></div>` : ''}
       </div>`;
@@ -469,9 +535,7 @@
         <div class="streak-tag ${rank.streak >= 3 ? 'hot' : ''}" id="streak">🔥 连击 ${rank.streak}</div>
       </div>
       <div class="quiz-photo"><img src="${m.img}" alt=""></div>
-      <div class="opts" id="opts">
-        ${options.map(o => `<button class="opt" data-id="${o.id}"><span>${esc(o.stage)}</span>${o.stage !== o.name ? `<span class="st">${esc(o.name)}</span>` : ''}</button>`).join('')}
-      </div>
+      <div class="opts" id="opts">${optionsHtml(options)}</div>
       <div id="feedback"></div>`;
   }
   function bindRankQuiz() {
@@ -541,7 +605,7 @@
     }
   }
   function timeoutPanel(m) {
-    return `<div class="compare"><div class="cw"><div class="pc good" style="grid-column:1/-1"><img src="${m.img}" style="aspect-ratio:16/9;width:100%"><div class="lb">⏰ 时间到 · 正确答案</div><div class="nm">${esc(fullName(m))}</div></div></div></div>`;
+    return `<div class="compare"><div class="cw"><div class="pc good" style="grid-column:1/-1"><img src="${m.img}" style="aspect-ratio:16/9;width:100%"><div class="lb">⏰ 时间到 · 正确答案</div><div class="nm">${esc(fullName(m))}${groupTag(m)}</div></div></div></div>`;
   }
 
   function finishRank() {
@@ -605,7 +669,7 @@
     openModal(`
       <h3>这局认错的人</h3>
       <div class="group-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-        ${wrongs.map(m => `<div class="mm" data-m="${m.id}"><img src="${m.img}"><div class="n">${esc(m.stage)}</div><div class="s">${esc(m.name)}</div></div>`).join('')}
+        ${wrongs.map(m => `<div class="mm" data-m="${m.id}"><img src="${m.img}"><div class="n">${esc(m.stage)}</div><div class="s">${esc(subText(m))}</div></div>`).join('')}
       </div>
       <p class="sub" style="margin:12px 0 0">点击可以查看大图、写记忆提示</p>`);
     $$('#modal-root [data-m]').forEach(el => el.onclick = () => openMemberModal(BY_ID[el.dataset.m]));
@@ -763,7 +827,7 @@
         <div class="stack">
           <button class="btn ghost sm" id="btnSwitch">切换 / 管理玩家</button>
           <button class="btn danger sm" id="btnReset">清空「${esc(curPlayer().name)}」的进度与战绩</button>
-          <div class="sub" style="text-align:center;font-size:12px">v0.3.5 · 数据保存在本机浏览器</div>
+          <div class="sub" style="text-align:center;font-size:12px">v0.3.6 · 数据保存在本机浏览器</div>
         </div>
       </div>`;
   }
@@ -872,8 +936,9 @@
 
   // ---------- 启动（支持 #practice / #rank / #stats / #dex 直达；#quiz / #rankquiz 供调试截图） ----------
   if (location.search.includes('debug')) {
-    window.__app = { go, startPractice, startRank, renderShareCanvas, BY_ID, MEMBERS,
-      get session() { return session; }, get rank() { return rank; } };
+    window.__app = { go, startPractice, startRank, renderShareCanvas, BY_ID, MEMBERS, setMusic,
+      resetMusicHint: () => { S.musicHint = false; save(); },
+      get session() { return session; }, get rank() { return rank; }, get musicOn() { return musicOn; }, get bgm() { return bgm; } };
   }
   const entry = { practice: 'practiceSetup', rank: 'rank', stats: 'stats', dex: 'dex', quiz: 'quiz', rankquiz: 'rankQuiz' }[location.hash.replace('#', '')] || 'home';
   if (entry === 'quiz') startPractice('all');          // startPractice / startRank 自己会出题并渲染
